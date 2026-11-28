@@ -282,6 +282,8 @@ a.card:active{transform:scale(.995);}
 .topblock__bg{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;z-index:0;}
 .topblock__bg::after{content:"";position:absolute;inset:0;background:rgba(243,240,236,0);}   /* 배너가 이미 옅어 막 없음 */
 .topblock > .wrap,.topblock .hero__inner{position:relative;z-index:2;width:100%;}
+.profile__person{position:absolute;bottom:0;left:var(--pp-l,0);height:var(--pp-h,0);width:auto;z-index:1;display:none;pointer-events:none;}
+.profile__person.is-on{display:block;}   /* 이름 왼쪽에 자리가 있을 때만(데스크톱) 표시 */
 
 .hero{position:relative;padding:0;}
 .hero__inner{position:relative;z-index:1;}
@@ -2259,6 +2261,7 @@ var CONTENT = {
     }
     return '<div class="topblock">' +
       (has(p.banner) ? '<div class="topblock__bg" style="background-image:url(' + esc(p.banner) + ')"></div>' : '') +
+      (has((CONTENT.about || {}).bannerPerson) ? '<img class="profile__person" src="' + esc(CONTENT.about.bannerPerson) + '" alt="" aria-hidden="true">' : '') +   /* 프로필과 같은 인물 컷 — 왼쪽 아래(위치·크기 JS: placeProfilePerson) */
       '<div class="wrap"><div class="profile">' +
         '<div>' +
           '<h1 class="profile__name"><span>' + txt(p.name, '이름') + '</span>' +
@@ -3219,8 +3222,8 @@ var CONTENT = {
     /* 히어로 Z자 정렬 — 컨테이너가 보인 뒤(위 is-active 토글 이후) 측정해야 한다.
        레이아웃/웹폰트 로드 타이밍 때문에 첫 로드에서 안 걸리던 문제를 방지: rAF·폰트 로드 후 재계산 */
     if (state.route === 'resume') {
-      sizeIntroBg(); matchResumeBanner();
-      window.requestAnimationFrame(function () { sizeIntroBg(); aboutGeom = null; matchResumeBanner(); });
+      sizeIntroBg(); matchResumeBanner(); placeProfilePerson();
+      window.requestAnimationFrame(function () { sizeIntroBg(); aboutGeom = null; matchResumeBanner(); placeProfilePerson(); });
     }
     if (state.route === 'about') aboutGeom = null;
     if (state.route === 'about') {
@@ -3409,6 +3412,21 @@ var CONTENT = {
     }
   }
 
+  /* 이력서 상단 인물 컷: 키 = 칸 높이의 86%, 아래는 칸 끝. 이름 왼쪽 빈자리에만(24px 띄움), 자리가 좁으면 숨김 */
+  function placeProfilePerson() {
+    var img = document.querySelector('#route-resume.is-active .profile__person');
+    if (!img) return;
+    var tb = img.parentNode, nm = tb.querySelector('.profile__name');
+    if (!nm || window.innerWidth < 900) { img.classList.remove('is-on'); return; }
+    var tr = tb.getBoundingClientRect(), avail = nm.getBoundingClientRect().left - tr.left - 24;
+    var H = tr.height * 0.86, W = H * 1150 / 1238;   /* 인물 원본 1150×1238 */
+    if (W > avail) { W = avail; H = W * 1238 / 1150; }
+    if (W < 160) { img.classList.remove('is-on'); return; }
+    tb.style.setProperty('--pp-h', Math.round(H) + 'px');
+    tb.style.setProperty('--pp-l', Math.round(Math.max(0, avail - W)) + 'px');
+    img.classList.add('is-on');
+  }
+
   /* 자기소개 탭 배너 높이 = 라우트 맨 위 ~ 로그라인 칸 아래 가로줄 */
   function sizeIntroBg() {
     var rb = document.querySelector('.route-body--intro'), head = rb && rb.querySelector('.intro-head'),
@@ -3514,7 +3532,7 @@ var CONTENT = {
     window.addEventListener('hashchange', function () { onRoute(true); }, false);
     window.addEventListener('resize', function () {
       if (parseHash().route === 'about') staggerLogline();
-      if (parseHash().route === 'resume') { sizeIntroBg(); aboutGeom = null; matchResumeBanner(); }
+      if (parseHash().route === 'resume') { sizeIntroBg(); aboutGeom = null; matchResumeBanner(); placeProfilePerson(); }
     }, false);
     customCursor();
   }
