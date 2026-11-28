@@ -775,7 +775,7 @@ mark.hl{background:var(--px3);color:inherit;padding:1px 4px;border-radius:3px;bo
 
 /* 상세 페이지 — 제목 옆 정보 목록 */
 .dmeta{margin-top:var(--s20);display:grid;gap:6px;}
-.dmeta li{font-size:var(--text-body-sm);color:var(--slate);line-height:1.6;}
+.dmeta li{font-size:calc(var(--text-body-sm) + 2pt);color:var(--slate);line-height:1.6;}
 .dmeta b{color:var(--graphite);font-weight:600;}
 .dmeta li.dmeta__multi{display:flex;}
 .dmeta li.dmeta__multi .dmeta__k{flex:0 0 auto;margin-right:.3em;white-space:nowrap;}
@@ -1336,13 +1336,12 @@ var CONTENT = {
       },
       {
         id: 'sample-doc-2', title: '가상의 게임 서브퀘스트 기획',
-        tagline: '가상 MMORPG <개척자> 서브퀘스트\n「노스텔지어의 노래」',
+        tagline: '가상 MMORPG <개척자>의 서브퀘스트를 기획하는 문서',
         kind: 'pdf', thumb: 'assets/docs/quest/slide-01.webp',
         tags: ['퀘스트', 'MMORPG', '서브퀘스트'],
         meta: [
           { label: '게임',   value: '가상 MMORPG <개척자>' },
-          { label: '문서',   value: '서브퀘스트 「노스텔지어의 노래」 기획서' },
-          { label: '역할',   value: '퀘스트 기획' },
+          { label: '내용',   value: '퀘스트의 구조와 흐름을 명시한 뒤,\n세부 내용을 개발 파트 별로 설명합니다.' },
           { label: '작성',   value: '2026.11.23 · Ver.03' }
         ],
         plans: [
@@ -1356,8 +1355,7 @@ var CONTENT = {
         tags: ['퍼즐', '캐주얼', '모바일'],
         meta: [
           { label: '장르',   value: '캐주얼 · 워드 퍼즐' },
-          { label: '플랫폼', value: 'itch.io · 모바일' },
-          { label: '역할',   value: '기획 · 프로토타입 · 개선안' },
+          { label: '내용',   value: '가벼운 아이디어를 기획하고 검증하기 위한 3일 프로젝트' },
           { label: '제작',   value: '2026.11 · Ver.02' }
         ],
         embed: 'https://panasaga.github.io/Enchant_In_Chart/',   // 외부 전용 리포 웹빌드(용량 커서 포트폴리오엔 미호스팅)
