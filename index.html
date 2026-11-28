@@ -1169,7 +1169,7 @@ var CONTENT = {
       { thumb: 'assets/images/about/blocknyang.jpg', title: '블럭냥!',       role: '아트 기획 전담', sub: '**100만+** 다운로드' },
       { thumb: 'assets/images/games/g391.jpg', title: '편의점 정리왕', role: '아트 기획 전담', sub: '**100만+** 다운로드' },
       { thumb: 'assets/images/games/g004.jpg', title: '빠지냥!',       role: '아트 기획 전담', sub: '**100만+** 다운로드' },
-      { thumb: '', title: 'Check Matter',     desc: ['체스 + 실시간 턴제', '캐주얼 아케이드 퍼즐'],       sub: '**PD** [[컨셉 기획]]' },
+      { thumb: 'assets/images/projects/checkmatter-icon.webp', title: 'Check Matter',     desc: ['체스 + 실시간 턴제', '캐주얼 아케이드 퍼즐'],       sub: '**PD** [[컨셉 기획]]' },
       { thumb: 'assets/images/about/highnum-ws.jpg', title: 'High Num',         desc: ['빠른 템포와 직관적인 진행', '합/곱연산 + 로그라이트'], sub: '**PD** [[컨셉 기획]]' },
       { thumb: 'assets/images/about/mmm-mush.jpg', title: 'More Must Mush!',  desc: ['벽돌깨기 + 반자동 시스템', '캐주얼 인크리멘탈'],   sub: '**PD** [[컨셉 기획]]' }
     ],
@@ -1312,7 +1312,23 @@ var CONTENT = {
           { title: '기획서', pdf: 'assets/docs/highnum/HighNum_기획서.pdf', pages: [{ img: 'assets/docs/highnum/hn-01.webp' }, { img: 'assets/docs/highnum/hn-02.webp' }, { img: 'assets/docs/highnum/hn-03.webp' }, { img: 'assets/docs/highnum/hn-04.webp' }, { img: 'assets/docs/highnum/hn-05.webp' }, { img: 'assets/docs/highnum/hn-06.webp' }, { img: 'assets/docs/highnum/hn-07.webp' }, { img: 'assets/docs/highnum/hn-08.webp' }, { img: 'assets/docs/highnum/hn-09.webp' }, { img: 'assets/docs/highnum/hn-10.webp' }, { img: 'assets/docs/highnum/hn-11.webp' }, { img: 'assets/docs/highnum/hn-12.webp' }, { img: 'assets/docs/highnum/hn-13.webp' }, { img: 'assets/docs/highnum/hn-14.webp' }, { img: 'assets/docs/highnum/hn-15.webp' }, { img: 'assets/docs/highnum/hn-16.webp' }, { img: 'assets/docs/highnum/hn-17.webp' }, { img: 'assets/docs/highnum/hn-18.webp' }, { img: 'assets/docs/highnum/hn-19.webp' }] }
         ]
       },
-      SAMPLE_POST('sample-3', '샘플 게시물 3', 'project'),        // 소 (오른쪽 아래 왼)
+      {
+        id: 'sample-3', title: 'Check Matter',
+        tagline: '체스판 위의 실시간 탈출극.\n체스 + 실시간 턴제 · 캐주얼 아케이드 퍼즐',
+        kind: 'project', thumb: 'assets/images/projects/checkmatter-thumb.webp',
+        tags: ['캐주얼', '아케이드', '퍼즐'],
+        meta: [
+          { label: '팀',       value: '체스의 신 (박지수 · 이유진 · 김영웅)' },
+          { label: '역할',     value: 'PD · 총괄 및 시스템 기획 · 프로그래밍' },
+          { label: '제작 기간', value: '2026.07.02 ~ 2026.07.19' },
+          { label: '플랫폼',   value: 'PC (itch.io · WebGL)' },
+          { label: '링크',     value: 'itch.io 준비 중' }
+        ],
+        brief: { team: '체스의 신', roleShort: 'PD', role: '총괄 및 시스템 기획\n프로그래밍', roles: ['총괄 및 시스템 기획', '프로그래밍'], period: '2026.07.02 ~ 2026.07.19' },
+        plans: [
+          { title: '컨셉 기획서', pdf: 'assets/docs/checkmatter/CheckMatter_컨셉기획서.pdf', pages: [{ img: 'assets/docs/checkmatter/cm-01.webp' }, { img: 'assets/docs/checkmatter/cm-02.webp' }, { img: 'assets/docs/checkmatter/cm-03.webp' }, { img: 'assets/docs/checkmatter/cm-04.webp' }, { img: 'assets/docs/checkmatter/cm-05.webp' }, { img: 'assets/docs/checkmatter/cm-06.webp' }, { img: 'assets/docs/checkmatter/cm-07.webp' }, { img: 'assets/docs/checkmatter/cm-08.webp' }, { img: 'assets/docs/checkmatter/cm-09.webp' }, { img: 'assets/docs/checkmatter/cm-10.webp' }, { img: 'assets/docs/checkmatter/cm-11.webp' }, { img: 'assets/docs/checkmatter/cm-12.webp' }, { img: 'assets/docs/checkmatter/cm-13.webp' }, { img: 'assets/docs/checkmatter/cm-14.webp' }, { img: 'assets/docs/checkmatter/cm-15.webp' }, { img: 'assets/docs/checkmatter/cm-16.webp' }, { img: 'assets/docs/checkmatter/cm-17.webp' }, { img: 'assets/docs/checkmatter/cm-18.webp' }, { img: 'assets/docs/checkmatter/cm-19.webp' }, { img: 'assets/docs/checkmatter/cm-20.webp' }, { img: 'assets/docs/checkmatter/cm-21.webp' }, { img: 'assets/docs/checkmatter/cm-22.webp' }, { img: 'assets/docs/checkmatter/cm-23.webp' }, { img: 'assets/docs/checkmatter/cm-24.webp' }, { img: 'assets/docs/checkmatter/cm-25.webp' }, { img: 'assets/docs/checkmatter/cm-26.webp' }, { img: 'assets/docs/checkmatter/cm-27.webp' }, { img: 'assets/docs/checkmatter/cm-28.webp' }, { img: 'assets/docs/checkmatter/cm-29.webp' }, { img: 'assets/docs/checkmatter/cm-30.webp' }, { img: 'assets/docs/checkmatter/cm-31.webp' }, { img: 'assets/docs/checkmatter/cm-32.webp' }, { img: 'assets/docs/checkmatter/cm-33.webp' }, { img: 'assets/docs/checkmatter/cm-34.webp' }, { img: 'assets/docs/checkmatter/cm-35.webp' }] }
+        ]
+      },
       SAMPLE_POST('sample-4', '샘플 게시물 4', 'project')         // 소 (오른쪽 아래 오)
       // { id: '', title: '', tagline: '', kind: '', thumb: '', tags: [],
       //   meta: [], sections: [],
