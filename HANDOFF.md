@@ -87,7 +87,7 @@
 ## 5. 남은 일 / 미완성
 - **자기소개:** '경험 및 역량'은 '…그러나'까지만 쓰여 있습니다. '성격의 장단점'은 '내용 수정중…' 상태입니다.
 - **포트폴리오 샘플:** sample-3, sample-4(메인 프로젝트)가 아직 비어 있습니다.
-  - 기획서 PDF 는 LibreOffice 로 내보내면 한글 옆 문장부호·숫자에 빈칸이 생깁니다. PPT 를 받아 모든 문단(표 칸 포함)의 `ParaIsCharacterDistance` 를 끄고 내보내면 해결됩니다(동료 이야기 기획서를 이 방식으로 변환).
+  - 기획서 PDF 는 LibreOffice 로 내보내면 한글 옆 문장부호·숫자에 빈칸이 생깁니다. PPT 를 받아 모든 문단(표 칸 포함)의 `ParaIsCharacterDistance` 를 끄고 내보내면 해결됩니다(동료 이야기 기획서를 이 방식으로 변환). 스크립트: `python3 tools/ppt2pdf_nospace.py 입력.pptx 출력.pdf` (LibreOffice·Pretendard 필요). 같은 이름으로 교체한 파일은 주소에 `?v=N` 을 붙여 브라우저 캐시를 피합니다.
 - **I Walk & My Work style:** Check Matter 썸네일이 비어 있습니다.
 - **자기소개 로그라인:** 로그라인 제목과 하단 설명이 비어 있어서 화면에 표시하지 않고 있습니다.
 

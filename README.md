@@ -18,6 +18,7 @@
 | `assets/icons/` | 섹션 아이콘 15종, 상단 탭 아이콘 `nav-*.png`, 기술 아이콘 `skills/*.svg` |
 | `assets/stickers/` | 장식용 스티커 |
 | `tools/recalc_games.py` | 플레이한 게임을 추가 · 삭제한 뒤 통계(장르 레이더 · 플랫폼 도넛 · 총합)를 다시 계산 |
+| `tools/ppt2pdf_nospace.py` | 기획서 PPT 를 PDF 로 변환(한글 옆 문장부호 · 숫자에 빈칸이 생기는 LibreOffice 설정을 끄고 내보냄) |
 | `.claude/skills/add-played-game/` | 플레이한 게임을 규칙대로 추가하는 Claude 스킬 |
 
 - **라우팅(해시):** `#about` · `#resume` · `#resume/intro` · `#portfolio` · `#post/<id>` · `#history`
