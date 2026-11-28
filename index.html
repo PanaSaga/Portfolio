@@ -777,6 +777,10 @@ mark.hl{background:var(--px3);color:inherit;padding:1px 4px;border-radius:3px;bo
 .dmeta{margin-top:var(--s20);display:grid;gap:6px;}
 .dmeta li{font-size:var(--text-body-sm);color:var(--slate);line-height:1.6;}
 .dmeta b{color:var(--graphite);font-weight:600;}
+.dmeta li.dmeta__multi{display:flex;}
+.dmeta li.dmeta__multi .dmeta__k{flex:0 0 auto;margin-right:.3em;white-space:nowrap;}
+.dmeta li.dmeta__multi > span + span{flex:1 1 auto;min-width:0;}
+@media (max-width:559px){.dmeta li.dmeta__multi br{display:none;}}   /* 좁은 화면: 지정 줄바꿈 대신 자연스럽게 이어 쓰기 */
 .dmeta a{color:var(--violet-deep);font-weight:500;text-decoration:underline;text-underline-offset:2px;}
 
 /* 웹빌드 · 사이트 재생 플레이어 */
@@ -1318,14 +1322,13 @@ var CONTENT = {
     docs: [
       {
         id: 'sample-doc', title: '명조: 신규 캐릭터 동료 이야기 기획',
-        tagline: '가상 신규 캐릭터 빙링의 동료 이야기 퀘스트\n「진실된 환상을 깨고」',
+        tagline: '가상 신규 캐릭터의 동료 이야기 퀘스트를 기획하는 문서',
         kind: 'pdf', thumb: 'assets/docs/dongryo/slide-01.webp',
         tags: ['퀘스트', '내러티브', '오픈월드'],
         meta: [
-          { label: '게임',   value: '명조: 워더링 웨이브 (가상 신규 캐릭터)' },
-          { label: '문서',   value: '동료 이야기 퀘스트 기획서 · 44쪽' },
-          { label: '역할',   value: '퀘스트 · 내러티브 기획 · 연출 콘티 · 데이터 설계' },
-          { label: '작성',   value: '2026.11.27 · Ver.05' }
+          { label: '게임',   value: '명조: 워더링 웨이브' },
+          { label: '내용',   value: '퀘스트의 구조와 흐름을 명시한 뒤,\n세부 내용을 개발 파트 별로 설명합니다.' },
+          { label: '작성',   value: '2026.11.23 ~ 2026.11.28 · Ver.05' }
         ],
         plans: [
           { title: '퀘스트 기획서', pdf: 'assets/docs/dongryo/명조_동료이야기_퀘스트기획서.pdf', pages: [{ img: 'assets/docs/dongryo/slide-01.webp' }, { img: 'assets/docs/dongryo/slide-02.webp' }, { img: 'assets/docs/dongryo/slide-03.webp' }, { img: 'assets/docs/dongryo/slide-04.webp' }, { img: 'assets/docs/dongryo/slide-05.webp' }, { img: 'assets/docs/dongryo/slide-06.webp' }, { img: 'assets/docs/dongryo/slide-07.webp' }, { img: 'assets/docs/dongryo/slide-08.webp' }, { img: 'assets/docs/dongryo/slide-09.webp' }, { img: 'assets/docs/dongryo/slide-10.webp' }, { img: 'assets/docs/dongryo/slide-11.webp' }, { img: 'assets/docs/dongryo/slide-12.webp' }, { img: 'assets/docs/dongryo/slide-13.webp' }, { img: 'assets/docs/dongryo/slide-14.webp' }, { img: 'assets/docs/dongryo/slide-15.webp' }, { img: 'assets/docs/dongryo/slide-16.webp' }, { img: 'assets/docs/dongryo/slide-17.webp' }, { img: 'assets/docs/dongryo/slide-18.webp' }, { img: 'assets/docs/dongryo/slide-19.webp' }, { img: 'assets/docs/dongryo/slide-20.webp' }, { img: 'assets/docs/dongryo/slide-21.webp' }, { img: 'assets/docs/dongryo/slide-22.webp' }, { img: 'assets/docs/dongryo/slide-23.webp' }, { img: 'assets/docs/dongryo/slide-24.webp' }, { img: 'assets/docs/dongryo/slide-25.webp' }, { img: 'assets/docs/dongryo/slide-26.webp' }, { img: 'assets/docs/dongryo/slide-27.webp' }, { img: 'assets/docs/dongryo/slide-28.webp' }, { img: 'assets/docs/dongryo/slide-29.webp' }, { img: 'assets/docs/dongryo/slide-30.webp' }, { img: 'assets/docs/dongryo/slide-31.webp' }, { img: 'assets/docs/dongryo/slide-32.webp' }, { img: 'assets/docs/dongryo/slide-33.webp' }, { img: 'assets/docs/dongryo/slide-34.webp' }, { img: 'assets/docs/dongryo/slide-35.webp' }, { img: 'assets/docs/dongryo/slide-36.webp' }, { img: 'assets/docs/dongryo/slide-37.webp' }, { img: 'assets/docs/dongryo/slide-38.webp' }, { img: 'assets/docs/dongryo/slide-39.webp' }, { img: 'assets/docs/dongryo/slide-40.webp' }, { img: 'assets/docs/dongryo/slide-41.webp' }, { img: 'assets/docs/dongryo/slide-42.webp' }, { img: 'assets/docs/dongryo/slide-43.webp' }, { img: 'assets/docs/dongryo/slide-44.webp' }] }
@@ -2695,9 +2698,12 @@ var CONTENT = {
             var val = has(v)
               ? (/^(https?:\/\/|www\.)/i.test(v)
                   ? '<a ' + linkAttrs(/^www\./i.test(v) ? 'https://' + v : v) + '>' + esc(v) + '</a>'
-                  : esc(v))
+                  : esc(v).replace(/\n/g, ' <br>'))
               : ph('내용');
-            return '<li><b>' + txt(f.label, '항목') + '</b>: ' + val + '</li>';
+            var multi = has(v) && v.indexOf('\n') > -1;   /* 여러 줄 값: 둘째 줄부터 값 시작 위치에 맞춰 들여쓰기 */
+            var k = '<b>' + txt(f.label, '항목') + '</b>:';
+            return multi ? '<li class="dmeta__multi"><span class="dmeta__k">' + k + '</span><span>' + val + '</span></li>'
+                         : '<li>' + k + ' ' + val + '</li>';
           }).join('') + '</ul>'
         : '') +
       '</div>');
