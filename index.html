@@ -1339,7 +1339,7 @@ var CONTENT = {
     /* 기획서 — 4열 */
     docs: [
       {
-        id: 'sample-doc', title: '명조: 동료 이야기 기획',
+        id: 'sample-doc', title: '명조: 동료 퀘스트 기획서',
         tagline: '가상 신규 캐릭터의 동료 이야기 퀘스트를 기획하는 문서',
         kind: 'pdf', thumb: 'assets/docs/dongryo/slide-01.webp',
         featThumb: 'assets/docs/dongryo/feat-thumb.webp',   /* 대표 프로젝트 카드(5:4)용 — 표지 캐릭터 부분 */
@@ -2240,7 +2240,7 @@ var CONTENT = {
         media +
         '<span class="bcard__b">' +
           '<span class="bcard__head">' + (kind ? '<span class="bcard__kind kind--' + esc(it.kind) + '">' + esc(kind) + '</span>' : '') +
-            '<span class="bcard__t">' + txt(it.title, '게시물 제목') + '</span></span>' +
+            '<span class="bcard__t">' + txt(it.featTitle || it.title, '게시물 제목') + '</span></span>' +   /* featTitle: 대표 프로젝트 카드 전용 제목(선택) */
           '<span class="bcard__d">' + txt(it.tagline, '한 줄 설명').replace(/\n/g, '<br>') + '</span></span>' +
         '</a>';
     }

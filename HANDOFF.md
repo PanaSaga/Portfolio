@@ -46,7 +46,7 @@
   - `portfolio.main`: 프로젝트 목록
     - moremustmush, highnum, sample-3, sample-4
     - 쓰는 필드: brief, meta, embed, embedNative, plans(기획서 페이지 이미지), preview, loopVideo 등
-  - `portfolio.docs`: 기획서 3칸 — sample-doc(명조: 동료 이야기 기획, `assets/docs/dongryo/`) · sample-doc-2(가상의 게임 서브퀘스트 기획, `assets/docs/quest/`) · sample-doc-3(인챈트 인 차트)
+  - `portfolio.docs`: 기획서 3칸 — sample-doc(명조: 동료 퀘스트 기획서, `assets/docs/dongryo/`) · sample-doc-2(가상의 게임 서브퀘스트 기획, `assets/docs/quest/`) · sample-doc-3(인챈트 인 차트)
   - `portfolio.ai`: 아트 작업물
     - art-work(회사 작업물), art-chara(캐릭터 원화), art-illust(일러스트)
     - 쓰는 필드: images, `{row:[...]}`(나란히 배치), sideThumbs, detailDesc
