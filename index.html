@@ -1316,7 +1316,21 @@ var CONTENT = {
 
     /* 기획서 — 4열 */
     docs: [
-      SAMPLE_POST('sample-doc',   '샘플 기획서 1', 'pdf'),
+      {
+        id: 'sample-doc', title: '명조: 신규 캐릭터 동료 이야기 기획',
+        tagline: '가상 신규 캐릭터 빙링의 동료 이야기 퀘스트\n「진실된 환상을 깨고」',
+        kind: 'pdf', thumb: 'assets/docs/dongryo/slide-01.webp',
+        tags: ['퀘스트', '내러티브', '오픈월드'],
+        meta: [
+          { label: '게임',   value: '명조: 워더링 웨이브 (가상 신규 캐릭터)' },
+          { label: '문서',   value: '동료 이야기 퀘스트 기획서 · 44쪽' },
+          { label: '역할',   value: '퀘스트 · 내러티브 기획 · 연출 콘티 · 데이터 설계' },
+          { label: '작성',   value: '2026.11.27 · Ver.05' }
+        ],
+        plans: [
+          { title: '퀘스트 기획서', pdf: 'assets/docs/dongryo/명조_동료이야기_퀘스트기획서.pdf', pages: [{ img: 'assets/docs/dongryo/slide-01.webp' }, { img: 'assets/docs/dongryo/slide-02.webp' }, { img: 'assets/docs/dongryo/slide-03.webp' }, { img: 'assets/docs/dongryo/slide-04.webp' }, { img: 'assets/docs/dongryo/slide-05.webp' }, { img: 'assets/docs/dongryo/slide-06.webp' }, { img: 'assets/docs/dongryo/slide-07.webp' }, { img: 'assets/docs/dongryo/slide-08.webp' }, { img: 'assets/docs/dongryo/slide-09.webp' }, { img: 'assets/docs/dongryo/slide-10.webp' }, { img: 'assets/docs/dongryo/slide-11.webp' }, { img: 'assets/docs/dongryo/slide-12.webp' }, { img: 'assets/docs/dongryo/slide-13.webp' }, { img: 'assets/docs/dongryo/slide-14.webp' }, { img: 'assets/docs/dongryo/slide-15.webp' }, { img: 'assets/docs/dongryo/slide-16.webp' }, { img: 'assets/docs/dongryo/slide-17.webp' }, { img: 'assets/docs/dongryo/slide-18.webp' }, { img: 'assets/docs/dongryo/slide-19.webp' }, { img: 'assets/docs/dongryo/slide-20.webp' }, { img: 'assets/docs/dongryo/slide-21.webp' }, { img: 'assets/docs/dongryo/slide-22.webp' }, { img: 'assets/docs/dongryo/slide-23.webp' }, { img: 'assets/docs/dongryo/slide-24.webp' }, { img: 'assets/docs/dongryo/slide-25.webp' }, { img: 'assets/docs/dongryo/slide-26.webp' }, { img: 'assets/docs/dongryo/slide-27.webp' }, { img: 'assets/docs/dongryo/slide-28.webp' }, { img: 'assets/docs/dongryo/slide-29.webp' }, { img: 'assets/docs/dongryo/slide-30.webp' }, { img: 'assets/docs/dongryo/slide-31.webp' }, { img: 'assets/docs/dongryo/slide-32.webp' }, { img: 'assets/docs/dongryo/slide-33.webp' }, { img: 'assets/docs/dongryo/slide-34.webp' }, { img: 'assets/docs/dongryo/slide-35.webp' }, { img: 'assets/docs/dongryo/slide-36.webp' }, { img: 'assets/docs/dongryo/slide-37.webp' }, { img: 'assets/docs/dongryo/slide-38.webp' }, { img: 'assets/docs/dongryo/slide-39.webp' }, { img: 'assets/docs/dongryo/slide-40.webp' }, { img: 'assets/docs/dongryo/slide-41.webp' }, { img: 'assets/docs/dongryo/slide-42.webp' }, { img: 'assets/docs/dongryo/slide-43.webp' }, { img: 'assets/docs/dongryo/slide-44.webp' }] }
+        ]
+      },
       {
         id: 'sample-doc-2', title: '가상의 게임 서브퀘스트 기획',
         tagline: '가상 MMORPG <개척자> 서브퀘스트\n「노스텔지어의 노래」',
