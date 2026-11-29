@@ -364,6 +364,9 @@ a.card:active{transform:scale(.995);}
 @media (min-width:820px){.ws__col + .ws__col{padding-left:var(--s32);border-left:1px solid var(--ash);}}
 @media (max-width:819px){.ws__col + .ws__col{border-top:1px solid var(--frost);}}
 .ws__row{display:flex;align-items:flex-start;gap:var(--s12);}
+.ws__row--link{color:inherit;text-decoration:none;margin:-8px -10px;padding:8px 10px;border-radius:14px;transform-origin:left center;
+  transition:transform .2s ease,background-color .2s ease;}
+.ws__row--link:hover,.ws__row--link:focus-visible{background:#fdebd7;transform:scale(1.03);outline:none;}   /* 게시글 링크 행: 살짝 커지며 연한 주황 바탕 */
 .ws__role{color:#f31d5d;font-weight:700;}   /* 아트 기획 전담 = 빨강 */
 /* 설명이 있는 행: [게임 제목 | 설명 1] / [역할 | 설명 2] 2×2 */
 .ws__txt--grid{display:grid;grid-template-columns:minmax(140px,auto) minmax(0,1fr);column-gap:var(--s12);row-gap:2px;align-items:baseline;}
@@ -1168,13 +1171,14 @@ var CONTENT = {
     /* I Walk & My Work style 소개 문단 (제목 바로 아래) */
     workStyleIntro: '독창성과 익숙함의 결합, 경험에서 오는 빠른 아이디어 도출로\n아트부터 기획까지 시작을 열고 결과를 보여주는 디자이너입니다.',
     /* role = 이름 뒤에 붙는 보라 역할 / sub = 아래 색 한 줄 / desc = sub 오른쪽에 붙는 회색 설명(여러 줄) */
+    /* post: 누르면 이동할 포트폴리오 게시글 id(있을 때만 링크 · 마우스를 올리면 살짝 커지며 연한 주황 바탕) */
     workStyle: [
       { thumb: 'assets/images/about/blocknyang.jpg', title: '블럭냥!',       role: '아트 기획 전담', sub: '**100만+** 다운로드' },
       { thumb: 'assets/images/games/g391.jpg', title: '편의점 정리왕', role: '아트 기획 전담', sub: '**100만+** 다운로드' },
       { thumb: 'assets/images/games/g004.jpg', title: '빠지냥!',       role: '아트 기획 전담', sub: '**100만+** 다운로드' },
-      { thumb: 'assets/images/projects/checkmatter-icon-v2.webp', title: 'Check Matter',     desc: ['체스 + 실시간 턴제', '캐주얼 아케이드 퍼즐'],       sub: '**PD** [[컨셉 기획]]' },
-      { thumb: 'assets/images/about/highnum-ws.jpg', title: 'High Num',         desc: ['빠른 템포와 직관적인 진행', '합/곱연산 + 로그라이트'], sub: '**PD** [[컨셉 기획]]' },
-      { thumb: 'assets/images/about/mmm-mush.jpg', title: 'More Must Mush!',  desc: ['벽돌깨기 + 반자동 시스템', '캐주얼 인크리멘탈'],   sub: '**PD** [[컨셉 기획]]' }
+      { post: 'sample-3', thumb: 'assets/images/projects/checkmatter-icon-v2.webp', title: 'Check Matter',     desc: ['체스 + 실시간 턴제', '캐주얼 아케이드 퍼즐'],       sub: '**PD** [[컨셉 기획]]' },
+      { post: 'highnum', thumb: 'assets/images/about/highnum-ws.jpg', title: 'High Num',         desc: ['빠른 템포와 직관적인 진행', '합/곱연산 + 로그라이트'], sub: '**PD** [[컨셉 기획]]' },
+      { post: 'moremustmush', thumb: 'assets/images/about/mmm-mush.jpg', title: 'More Must Mush!',  desc: ['벽돌깨기 + 반자동 시스템', '캐주얼 인크리멘탈'],   sub: '**PD** [[컨셉 기획]]' }
     ],
 
     closing: ''
@@ -1327,8 +1331,10 @@ var CONTENT = {
           { label: '역할',     value: 'PD · 총괄 및 시스템 기획 · 프로그래밍' },
           { label: '제작 기간', value: '2026.07.02 ~ 2026.07.19' },
           { label: '플랫폼',   value: 'PC (itch.io · WebGL)' },
-          { label: '링크',     value: 'itch.io 준비 중' }
+          { label: '링크',     value: 'https://panasaga.itch.io/checkmatter' }
         ],
+        embed: 'https://itch.io/embed-upload/20920951?color=f7f5f2',   // itch.io 웹빌드 — 상세에서 바로 실행
+        embedNative: [1280, 720],   /* itch.io 게임 화면 크기 — 칸 폭에 맞춰 확대·축소 */
         brief: { team: '체스의 신', roleShort: 'PD', role: '총괄 및 시스템 기획\n프로그래밍', roles: ['총괄 및 시스템 기획', '프로그래밍'], period: '2026.07.02 ~ 2026.07.19' },
         plans: [
           { title: '컨셉 기획서', pdf: 'assets/docs/checkmatter/CheckMatter_컨셉기획서.pdf', pages: [{ img: 'assets/docs/checkmatter/cm-01.webp' }, { img: 'assets/docs/checkmatter/cm-02.webp' }, { img: 'assets/docs/checkmatter/cm-03.webp' }, { img: 'assets/docs/checkmatter/cm-04.webp' }, { img: 'assets/docs/checkmatter/cm-05.webp' }, { img: 'assets/docs/checkmatter/cm-06.webp' }, { img: 'assets/docs/checkmatter/cm-07.webp' }, { img: 'assets/docs/checkmatter/cm-08.webp' }, { img: 'assets/docs/checkmatter/cm-09.webp' }, { img: 'assets/docs/checkmatter/cm-10.webp' }, { img: 'assets/docs/checkmatter/cm-11.webp' }, { img: 'assets/docs/checkmatter/cm-12.webp' }, { img: 'assets/docs/checkmatter/cm-13.webp' }, { img: 'assets/docs/checkmatter/cm-14.webp' }, { img: 'assets/docs/checkmatter/cm-15.webp' }, { img: 'assets/docs/checkmatter/cm-16.webp' }, { img: 'assets/docs/checkmatter/cm-17.webp' }, { img: 'assets/docs/checkmatter/cm-18.webp' }, { img: 'assets/docs/checkmatter/cm-19.webp' }, { img: 'assets/docs/checkmatter/cm-20.webp' }, { img: 'assets/docs/checkmatter/cm-21.webp' }, { img: 'assets/docs/checkmatter/cm-22.webp' }, { img: 'assets/docs/checkmatter/cm-23.webp' }, { img: 'assets/docs/checkmatter/cm-24.webp' }, { img: 'assets/docs/checkmatter/cm-25.webp' }, { img: 'assets/docs/checkmatter/cm-26.webp' }, { img: 'assets/docs/checkmatter/cm-27.webp' }, { img: 'assets/docs/checkmatter/cm-28.webp' }, { img: 'assets/docs/checkmatter/cm-29.webp' }, { img: 'assets/docs/checkmatter/cm-30.webp' }, { img: 'assets/docs/checkmatter/cm-31.webp' }, { img: 'assets/docs/checkmatter/cm-32.webp' }, { img: 'assets/docs/checkmatter/cm-33.webp' }, { img: 'assets/docs/checkmatter/cm-34.webp' }, { img: 'assets/docs/checkmatter/cm-35.webp' }] }
@@ -2155,7 +2161,8 @@ var CONTENT = {
     if (hasList(a.workStyle)) {
       var half = Math.ceil(a.workStyle.length / 2);
       var wsRow = function (w) {
-        return '<div class="ws__row">' +
+        var link = has(w.post) && findPost(w.post);
+        return (link ? '<a class="ws__row ws__row--link" href="#post/' + esc(w.post) + '">' : '<div class="ws__row">') +
           imgOr(w.thumb, w.title || '', 'ws__thumb', 'ws__thumb ws__thumb--ph', '') +
           '<div class="ws__txt' + (hasList(w.desc) ? ' ws__txt--grid' : '') + '">' +
           '<div class="ws__name">' + txt(w.title, '제목') +
@@ -2165,7 +2172,7 @@ var CONTENT = {
             .replace(/\[\[([^\]]+)\]\]/g, '<span class="ws__k">$1</span>')
             .replace(/\*\*([^*]+)\*\*/g, '<span class="ws__n">$1</span>') : ph('한 줄')) + '</div>' +
           (hasList(w.desc) && w.desc.length > 1 ? '<div class="ws__desc">' + w.desc.slice(1).map(esc).join('<br>') + '</div>' : '') +
-          '</div></div>';
+          '</div>' + (link ? '</a>' : '</div>');
       };
       h.push('<div class="ws">' +
         '<div class="ws__col">' + a.workStyle.slice(0, half).map(wsRow).join('') + '</div>' +
