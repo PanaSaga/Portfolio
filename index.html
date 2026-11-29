@@ -1311,7 +1311,7 @@ var CONTENT = {
         id: 'highnum', title: 'High Num',
         tagline: '주사위를 장전하고, 적을 쏴 죽여라.\n주사위와 아이템을 사용한 전략 로그라이크',
         kind: 'project', thumb: 'assets/images/projects/highnum-thumb.webp',
-        hover: 'assets/images/projects/highnum-play.mp4',
+        hover: 'assets/images/projects/highnum-play-v2.mp4',
         tags: ['로그라이트', '덱빌딩', '전략'],
         meta: [
           { label: '팀',     value: '낫휴먼' },
@@ -1321,7 +1321,7 @@ var CONTENT = {
           { label: '링크',   value: 'https://panasaga.itch.io/highnum' }
         ],
         brief: { team: '낫휴먼', roleShort: 'PD', roleCard: '컨셉 기획 · 전투 시스템 기획 ·\n아이템 기획 · 밸런스 기획', role: '컨셉 기획\n전투 시스템 기획\n아이템 기획\n밸런스 기획', roles: ['컨셉 기획', '전투 시스템 기획', '아이템 기획', '밸런스 기획'], period: '2026.08.18\n~ 2026.08.27' },
-        loopVideo: 'assets/images/projects/highnum-play.mp4',   /* About 대표 2 카드 썸네일 자리 반복 영상 */
+        loopVideo: 'assets/images/projects/highnum-play-v2.mp4',   /* About 대표 2 카드 썸네일 자리 반복 영상 */
         embed: 'https://itch.io/embed-upload/19070255?color=f7f5f2',
         embedNative: [960, 675],   /* Unity 화면(960×600)+하단바를 칸 폭에 꽉 차게 확대 */   // itch.io 웹빌드 — 상세에서 바로 실행
         plans: [
@@ -2591,9 +2591,10 @@ var CONTENT = {
         v.addEventListener('loadedmetadata', function () {   /* 카드(16:10)와 비율이 많이 다르면 잘라내지 않고 전체를 보여줌 */
           var ar = v.videoWidth / v.videoHeight; v.classList.toggle('is-contain', ar < 1.4 || ar > 2);
         });
+        v.addEventListener('playing', function () { if (v._on) v.classList.add('is-on'); });   /* 첫 장면이 준비된 뒤에 보여서 검은 화면이 비치지 않게 */
         v.addEventListener('ended', function () { if (!v.loop && v._on) { load(v, v._i + 1); v.play().catch(function () {}); } });
       }
-      v._on = true; v.classList.add('is-on'); var pr = v.play(); if (pr) pr.catch(function () {});
+      v._on = true; if (v.readyState > 2) v.classList.add('is-on'); var pr = v.play(); if (pr) pr.catch(function () {});
     });
     document.addEventListener('mouseout', function (e) {
       var v = vidOf(e); if (!v) return;
