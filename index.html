@@ -140,6 +140,7 @@ h1,h2,h3,h4,p{margin:0;}
   padding-left:calc(20px + var(--sa-l));
   padding-right:calc(20px + var(--sa-r));
 }
+#route-portfolio,#route-post{--page-max:1440px;}   /* 포트폴리오 목록·게시글은 페이지 틀을 1200→1440px로 넓혀 크게 */
 .band{padding-top:var(--s64);padding-bottom:var(--s64);}
 #route-portfolio .route-body > .band:first-child,#route-history .route-body > .band:first-child{padding-top:48px;}   /* 상단바와의 간격을 Resume(탭까지 48px)에 맞춤 */
 .band--cloud{background:var(--cloud);}
@@ -875,7 +876,7 @@ a.pnav__b:hover{background:var(--accent-soft);color:var(--violet-deep);border-co
 .detail__head{text-align:left;display:flex;align-items:stretch;gap:var(--s24);}
 .detail-col{--dthumb:480px;--dthumb-h:288px;--dtop:20px;}   /* 대표 이미지 고정 크기(화면 크기와 무관) */
 /* 버튼 · 대표 이미지+제목 · 키워드 묶음을 통째로 화면 가운데에 */
-.detail-intro{width:1108px;max-width:calc(100vw - 40px);margin-left:50%;transform:translateX(-50%);}   /* 좌우 위치 고정(캐릭터 원화 기준) — 내용 길이와 무관 */
+.detail-intro{width:calc(var(--page-max) - 92px);max-width:calc(100vw - 40px);margin-left:50%;transform:translateX(-50%);}   /* 좌우 위치 고정(캐릭터 원화 기준) — 내용 길이와 무관 */
 .detail-intro .detail__head{gap:48px;align-items:flex-start;}
 .detail__head > div:not(.detail__thumb-ph){flex:0 1 auto;min-width:0;width:max-content;max-width:min(580px,calc(100vw - 40px - var(--dthumb) - 48px));
   height:var(--dthumb-h);padding-top:var(--dtop);display:flex;flex-direction:column;}   /* 제목 위치는 모든 게시글이 More Must Mush와 같은 높이 */
