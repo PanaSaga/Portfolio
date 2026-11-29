@@ -711,6 +711,11 @@ mark.hl{background:var(--px3);color:inherit;padding:1px 4px;border-radius:3px;bo
    Portfolio 게시물
    ============================================================ */
 .post-thumb{aspect-ratio:16/10;width:100%;border-radius:8px;object-fit:cover;background:var(--frost);margin-bottom:var(--s16);}
+.post-media{position:relative;display:block;margin-bottom:var(--s16);border-radius:8px;overflow:hidden;}
+.post-media > .post-thumb{margin-bottom:0;}
+.post-hover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#16131f;opacity:0;transition:opacity .25s ease;pointer-events:none;}
+.post-hover.is-contain{object-fit:contain;}
+.post-hover.is-on{opacity:1;}
 .post-thumb-ph{aspect-ratio:16/10;width:100%;border-radius:8px;margin-bottom:var(--s16);background:var(--frost);display:grid;place-items:center;color:var(--steel);font-size:var(--text-caption);}
 .post-kind{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:5px;background:var(--accent-soft);color:var(--violet-deep);font-size:11px;font-weight:700;letter-spacing:.03em;}
 /* 태그 안 아이콘·글자 정렬 미세조정: 글자 1px 아래로, 아이콘 2px·글자 4px 왼쪽으로 당겨 폭 축소 */
@@ -1281,6 +1286,7 @@ var CONTENT = {
         id: 'moremustmush', title: 'More Must Mush',
         tagline: '핀볼로 버섯 군락을 부숴 수확하는\n반자동 벽돌깨기 · 캐주얼 인크리멘탈',
         kind: 'project', thumb: 'assets/images/projects/mmm-thumb-v2.webp',
+        hover: ['assets/images/projects/mmm-play-1.mp4', 'assets/images/projects/mmm-play-2.mp4', 'assets/images/projects/mmm-play-3.mp4'],   /* 포트폴리오 카드: 마우스를 올리면 썸네일 자리에서 재생(여러 편이면 차례로) */
         preview: ['assets/images/projects/mmm-play-1.mp4', 'assets/images/projects/mmm-play-2.mp4', 'assets/images/projects/mmm-play-3.mp4'],   /* About 카드: 마우스를 올리거나 20초가 지나면 1→2→3 순서로 슬라이드 재생 (Launch · Upgrade · Combos & Skills) */
         tags: ['캐주얼', '인크리멘탈', '벽돌깨기'],
         meta: [
@@ -1305,6 +1311,7 @@ var CONTENT = {
         id: 'highnum', title: 'High Num',
         tagline: '주사위를 장전하고, 적을 쏴 죽여라.\n주사위와 아이템을 사용한 전략 로그라이크',
         kind: 'project', thumb: 'assets/images/projects/highnum-thumb.webp',
+        hover: 'assets/images/projects/highnum-play.mp4',
         tags: ['로그라이트', '덱빌딩', '전략'],
         meta: [
           { label: '팀',     value: '낫휴먼' },
@@ -2564,10 +2571,43 @@ var CONTENT = {
   var KIND_LABEL = { project: 'PROJECT', pdf: 'PDF', site: 'SITE', game: 'PLAY', image: 'IMAGE', doc: 'DOC' };
   var KIND_ICON  = { project: 'project', pdf: 'pdf', site: 'video', game: 'gamepad', image: 'video', doc: 'resume' };
 
+  function hoverList(p) { return hasList(p.hover) ? p.hover : (has(p.hover) ? [p.hover] : []); }
+  /* 포트폴리오 카드 호버 영상: 올리면 썸네일 위로 재생, 내리면 멈추고 처음으로 */
+  (function () {
+    function vidOf(e) {
+      var c = e.target.closest && e.target.closest('.card');
+      if (!c || (e.relatedTarget && c.contains(e.relatedTarget))) return null;
+      return c.querySelector('.post-hover');
+    }
+    function load(v, i) {
+      var srcs = v.getAttribute('data-srcs').split('|');
+      v._i = i % srcs.length; v.src = srcs[v._i]; v.loop = srcs.length === 1;
+    }
+    document.addEventListener('mouseover', function (e) {
+      var v = vidOf(e); if (!v) return;
+      if (!v._init) {
+        v._init = true; load(v, 0);
+        v.addEventListener('loadedmetadata', function () {   /* 카드(16:10)와 비율이 많이 다르면 잘라내지 않고 전체를 보여줌 */
+          var ar = v.videoWidth / v.videoHeight; v.classList.toggle('is-contain', ar < 1.4 || ar > 2);
+        });
+        v.addEventListener('ended', function () { if (!v.loop && v._on) { load(v, v._i + 1); v.play().catch(function () {}); } });
+      }
+      v._on = true; v.classList.add('is-on'); var pr = v.play(); if (pr) pr.catch(function () {});
+    });
+    document.addEventListener('mouseout', function (e) {
+      var v = vidOf(e); if (!v) return;
+      v._on = false; v.classList.remove('is-on'); v.pause();
+      if (v._i) load(v, 0); else { try { v.currentTime = 0; } catch (x) {} }
+    });
+  })();
+
   function postCard(p) {
     var kind = has(p.kind) ? (KIND_LABEL[p.kind] || String(p.kind).toUpperCase()) : '';
     return '<a class="card' + (p.sample ? ' post--sample' : '') + '" href="#post/' + esc(p.id || '') + '">' +
-      imgOr(p.thumb, p.title || '', 'post-thumb', 'post-thumb-ph', '대표 이미지') +
+      (hoverList(p).length && has(p.thumb)
+        ? '<span class="post-media">' + imgOr(p.thumb, p.title || '', 'post-thumb', 'post-thumb-ph', '대표 이미지') +
+          '<video class="post-hover" muted playsinline preload="none" tabindex="-1" aria-hidden="true" data-srcs="' + esc(hoverList(p).join('|')) + '"></video></span>'
+        : imgOr(p.thumb, p.title || '', 'post-thumb', 'post-thumb-ph', '대표 이미지')) +
       '<span class="post__head">' +
         (kind ? '<span class="post-kind kind--' + esc(p.kind) + '">' + pico(KIND_ICON[p.kind] || 'project') + '<span class="kind__t">' + esc(kind) + '</span></span>' : '') +
         '<span class="post__title">' + txt(p.title, '게시물 제목') + '</span>' +
