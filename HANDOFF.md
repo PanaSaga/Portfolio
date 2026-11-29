@@ -44,7 +44,7 @@
     - `q`는 `'큰 제목|[태그][태그] 부제'` 형식입니다.
     - `a`는 본문입니다. `**굵게(보라)**`, `__형광펜(연보라)__`를 쓰고, 빈 줄은 문단 구분, `---`는 주황 `*` 구분 기호입니다.
   - `portfolio.main`: 프로젝트 목록
-    - moremustmush, highnum, sample-3, sample-4
+    - moremustmush, highnum, sample-3(Check Matter). 빈 샘플 칸은 두지 않고, 새 프로젝트를 올릴 때 항목을 추가합니다.
     - 쓰는 필드: brief, meta, embed, embedNative, plans(기획서 페이지 이미지), preview, loopVideo 등
   - `portfolio.docs`: 기획서 3칸 — sample-doc(명조: 동료 퀘스트 기획서, `assets/docs/dongryo/`) · sample-doc-2(가상의 게임 서브퀘스트 기획, `assets/docs/quest/`) · sample-doc-3(인챈트 인 차트)
   - `portfolio.ai`: 아트 작업물
@@ -86,7 +86,7 @@
 
 ## 5. 남은 일 / 미완성
 - **자기소개:** '경험 및 역량'은 '…그러나'까지만 쓰여 있습니다. '성격의 장단점'은 '내용 수정중…' 상태입니다.
-- **포트폴리오 샘플:** sample-4(메인 프로젝트)가 아직 비어 있습니다. sample-3 은 Check Matter(`assets/docs/checkmatter/`, itch.io 링크 준비 중 — 생기면 meta '링크'와 embed 추가).
+- **포트폴리오 샘플:** 빈 샘플 게시물은 모두 정리했습니다(sample-4 삭제). sample-3 은 Check Matter(`assets/docs/checkmatter/`, itch.io 링크 준비 중 — 생기면 meta '링크'와 embed 추가).
   - 기획서 PDF 는 LibreOffice 로 내보내면 한글 옆 문장부호·숫자에 빈칸이 생깁니다. PPT 를 받아 모든 문단(표 칸 포함)의 `ParaIsCharacterDistance` 를 끄고 내보내면 해결됩니다(동료 이야기 기획서를 이 방식으로 변환). 스크립트: `python3 tools/ppt2pdf_nospace.py 입력.pptx 출력.pdf` (LibreOffice·Pretendard 필요). 같은 이름으로 교체한 파일은 주소에 `?v=N` 을 붙여 브라우저 캐시를 피합니다.
 - **I Walk & My Work style:** Check Matter 썸네일이 비어 있습니다.
 - **자기소개 로그라인:** 로그라인 제목과 하단 설명이 비어 있어서 화면에 표시하지 않고 있습니다.
