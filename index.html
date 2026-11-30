@@ -466,6 +466,8 @@ transform:scale(1.2);}
 .bcard--sm .bcard__kind{margin-bottom:0;flex:0 0 auto;}
 .bcard--sm .bcard__t{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .bcard--sm .bcard__d{display:none;}
+.bcard--sm .bcard__head{flex-wrap:wrap;row-gap:4px;min-width:0;}   /* 종류 표시가 길어 제목 자리가 모자라면 제목은 다음 줄로(잘리지 않게) */
+.bcard--sm .bcard__t{flex:1 1 8.5em;min-width:0;}
 /* 대표 2: 썸네일(영상)을 오른쪽으로 줄이고 왼쪽에 흰 그라데이션 + 팀·역할·제작 기간 */
 .bcard__media--b2{position:relative;background:#000;}   /* 썸네일 뒷배경 검정 */
 .bcard__media--b2 > .bcard__thumb{position:absolute;top:0;bottom:0;right:0;left:auto;width:66%;height:100%;max-width:none;object-fit:cover;}
@@ -1177,7 +1179,7 @@ var CONTENT = {
 
     /* 대표 프로젝트(벤토 4칸)에 띄울 게시물 id — 메인·기획서·아트 어디서든 고를 수 있음.
        비우면 메인 프로젝트 앞 4개를 그대로 사용 */
-    featured: [ 'moremustmush', 'highnum', 'sample-doc', 'art-chara' ],
+    featured: [ 'moremustmush', 'sample-doc', 'script-1', 'art-chara' ],
 
     /* I Walk & My Work style — 2열 × 3행. 앞 3개는 왼쪽, 뒤 3개는 오른쪽 열.
        thumb = 1:1 썸네일(비우면 자리표시) / title = 이름 / sub = 주황 굵은 한 줄
@@ -2256,7 +2258,7 @@ var CONTENT = {
     if (!hasList(list)) return phBlock('대표 프로젝트에 표시할 게시물', 'CONTENT.portfolio.main');
     function bcard(it, i) {
       var kind = has(it.kind) ? (KIND_LABEL[it.kind] || String(it.kind).toUpperCase()) : '';
-      var bf = it.brief, media = imgOr(it.featThumb || it.thumb, it.title || '', 'bcard__thumb', 'bcard__thumb-ph', '대표 이미지');   /* featThumb: 대표 프로젝트 카드 전용 썸네일(선택) */
+      var bf = it.brief, media = imgOr((i >= 2 && it.featThumb) || it.thumb, it.title || '', 'bcard__thumb', 'bcard__thumb-ph', '대표 이미지');   /* featThumb: 대표 프로젝트 작은 카드(3·4번째) 전용 썸네일(선택) — 큰 카드에는 원래 썸네일 */
       if (i === 1 && bf) {   /* 대표 2: 왼쪽 그라데이션 정보 + 오른쪽 영상(또는 썸네일) */
         var yt = has(it.loopVideo)
           ? '<video class="bcard__loop" src="' + esc(it.loopVideo) + '" muted autoplay playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>'
