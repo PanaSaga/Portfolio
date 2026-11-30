@@ -2300,7 +2300,7 @@ var CONTENT = {
     /* 하단 바로가기 — 버튼 */
     h.push('<div class="band"><div class="wrap"><div class="jump">' + [
       ['이력 · 자기소개', '경력 · 프로젝트 · 기술 · 자기소개', '#resume', 'resume'],
-      ['포트폴리오', '메인 프로젝트 · 기획서 · 아트 작업물', '#portfolio', 'portfolio'],
+      ['포트폴리오', '메인 프로젝트 · 기획서 · 내러티브 · 아트', '#portfolio', 'portfolio'],
       ['히스토리', '선호 장르 그래프 · 플레이한 게임', '#history', 'history']
     ].map(function (x) {
       return '<a class="jump__btn" href="' + x[2] + '">' +
@@ -2810,8 +2810,8 @@ var CONTENT = {
     h.push('</div></div>');
 
     h.push('<div class="band band--cloud" id="pf-ai"><div class="wrap">');
-    h.push(sectionHead('video', 'Art Works', '아트 작업물', 'ai'));
-    h.push(postGrid(p.ai, 3, '아트 작업물 게시물', 'CONTENT.portfolio.ai'));
+    h.push(sectionHead('video', 'Art Works', '아트', 'ai'));
+    h.push(postGrid(p.ai, 3, '아트 게시물', 'CONTENT.portfolio.ai'));
     h.push('</div></div>');
     return h.join('');
   }
