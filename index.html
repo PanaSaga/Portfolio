@@ -862,6 +862,16 @@ img.ppage__img{display:block;}
 .planner__grid--portrait .pv-page + .pv-page{margin-top:var(--s24);}
 @media (min-width:820px){.planner__grid--portrait .planner__list{position:sticky;top:84px;max-height:calc(100vh - 110px);}}
 .planner__grid--portrait .ppage__img{aspect-ratio:210/297;}
+.planner__next{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:var(--s24);padding:18px 16px 20px;
+  border:1px dashed var(--ash);border-radius:var(--r-card);background:var(--surface);color:var(--slate);font-size:var(--text-body-sm);cursor:pointer;overflow:hidden;
+  transition:border-color .15s ease,color .15s ease;}
+.planner__next b{color:var(--violet-deep);font-weight:700;}
+.planner__next:hover{border-color:var(--violet);color:var(--violet-deep);}
+.planner__next-ico{color:#f88e20;font-weight:700;font-size:18px;line-height:1;animation:nextBob 1.4s ease-in-out infinite;}
+.planner__next-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent;}
+.planner__next-bar i{display:block;height:100%;background:#f88e20;transform:scaleX(0);transform-origin:left center;transition:transform .12s linear;}
+@keyframes nextBob{0%,100%{transform:translateY(0);}50%{transform:translateY(3px);}}
+@media (prefers-reduced-motion:reduce){.planner__next-ico{animation:none;}}
 
 /* 세로형 웹빌드(모바일 게임) — 전체 폭을 쓰지 않고 가운데 세로 프레임으로 크게 */
 .webplay__frame--portrait{width:auto;aspect-ratio:1024/1536;height:min(74vh,720px);max-width:94vw;
@@ -1427,16 +1437,18 @@ var CONTENT = {
     scripts: [
       {
         id: 'script-1', title: '무당 명明가 이야기',
-        tagline: '무당 가문의 이복형제 이야기를 담은\n동양풍 시나리오', kind: 'script', thumb: 'assets/docs/script/thumb-v2.webp',
+        tagline: '무당 가문의 이복형제 이야기를 담은\n동양풍 시나리오', kind: 'script', thumb: 'assets/docs/script/thumb-v3.webp',
         tags: ['시나리오', '동양풍', '내러티브'],
         meta: [
           { label: '장르', value: '동양풍 시나리오' },
-          { label: '분량', value: 'A4 4쪽' }
+          { label: '분량', value: 'A4 10쪽 (Ⅰ 도입부 4쪽 · Ⅱ 전개 6쪽)' }
         ],
         plansTitle: '시나리오',
         plans: [
-          { title: '무당 명明가 이야기', portrait: true, pdf: 'assets/docs/script/무당명가이야기.pdf',
-            pages: ['1-v2', 2, 3, 4].map(function (n) { return { img: 'assets/docs/script/page-' + n + '.webp' }; }) }
+          { title: '도입부', portrait: true, pdf: 'assets/docs/script/무당명가이야기_1.pdf',
+            pages: ['1-v3', 2, 3, 4].map(function (n) { return { img: 'assets/docs/script/page-' + n + '.webp' }; }) },
+          { title: '전개', portrait: true, pdf: 'assets/docs/script/무당명가이야기_2.pdf',
+            pages: [1, 2, 3, 4, 5, 6].map(function (n) { return { img: 'assets/docs/script/ii-page-' + n + '.webp' }; }) }
         ]
       },
       {
@@ -2754,12 +2766,59 @@ var CONTENT = {
             (has(d.img) ? '<img src="' + esc(d.img) + '" alt="' + (i + 1) + '쪽" loading="lazy">'
                         : '<span>' + (i + 1) + '쪽 — 왼쪽 페이지의 img 경로를 넣으면 여기에 크게 표시됩니다.</span>') +
             '</div>';
-        }).join('') + '</div></div>';
+        }).join('') + '</div>' +
+        (pl.portrait && PLANS[pi + 1]
+          ? '<button type="button" class="planner__next">' +
+              '<span class="planner__next-t">계속 내리면 다음 · <b>' + esc(PLANS[pi + 1].title || '') + '</b></span>' +
+              '<span class="planner__next-ico" aria-hidden="true">↓</span><span class="planner__next-bar" aria-hidden="true"><i></i></span></button>'
+          : '') + '</div>';
     wirePages(grid);
+    wireNext(grid, pi);
     var tabs = document.querySelectorAll('[data-plan]');
     for (var k = 0; k < tabs.length; k++) {
       tabs[k].classList.toggle('on', Number(tabs[k].getAttribute('data-plan')) === pi);
     }
+  }
+  /* 세로 문서: 마지막 쪽까지 내린 뒤 더 내리면(휠·터치) 다음 탭으로. 아래 안내 버튼을 눌러도 넘어감 */
+  var NEXT_OFF = null;
+  function wireNext(grid, pi) {
+    if (NEXT_OFF) { NEXT_OFF(); NEXT_OFF = null; }
+    var btn = grid.querySelector('.planner__next');
+    if (!btn) return;
+    var bar = btn.querySelector('.planner__next-bar i'), acc = 0, ty = null, done = false, decay = 0, NEED = 260;
+    function set() { if (bar) bar.style.transform = 'scaleX(' + Math.min(1, acc / NEED) + ')'; }
+    function go() {
+      if (done) return; done = true; off();
+      var sec = grid.closest('.planner') || grid;
+      paintPlanner(pi + 1);
+      window.scrollTo({ top: sec.getBoundingClientRect().top + window.pageYOffset - 70, behavior: 'smooth' });
+    }
+    function ready() {   /* 안내 버튼이 화면 안에 다 보일 때만 */
+      if (!document.body.contains(btn)) { off(); return false; }
+      var r = btn.getBoundingClientRect();
+      return r.height > 0 && r.top >= 0 && r.bottom <= window.innerHeight + 2;
+    }
+    function push(d) {
+      if (!ready()) { if (acc) { acc = 0; set(); } return; }
+      acc = Math.max(0, acc + d); set();
+      if (acc >= NEED) { go(); return; }
+      clearTimeout(decay); decay = setTimeout(function () { acc = 0; set(); }, 800);
+    }
+    function onWheel(e) { if (e.deltaY > 0) push(e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY); }
+    function onTs(e) { ty = e.touches && e.touches[0] ? e.touches[0].clientY : null; }
+    function onTm(e) { if (ty == null || !e.touches[0]) return; var y = e.touches[0].clientY; if (ty > y) push((ty - y) * 1.6); ty = y; }
+    function onKey(e) { if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') push(NEED / 2); }
+    function off() {
+      window.removeEventListener('wheel', onWheel); window.removeEventListener('touchstart', onTs);
+      window.removeEventListener('touchmove', onTm); window.removeEventListener('keydown', onKey);
+      clearTimeout(decay);
+    }
+    btn.addEventListener('click', go);
+    window.addEventListener('wheel', onWheel, { passive: true });
+    window.addEventListener('touchstart', onTs, { passive: true });
+    window.addEventListener('touchmove', onTm, { passive: true });
+    window.addEventListener('keydown', onKey);
+    NEXT_OFF = off;
   }
   /* 왼쪽 썸네일 ↔ 오른쪽 스크롤 동기화 */
   function wirePages(grid) {

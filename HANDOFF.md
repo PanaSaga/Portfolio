@@ -47,7 +47,7 @@
     - moremustmush, highnum, sample-3(Check Matter). 빈 샘플 칸은 두지 않고, 새 프로젝트를 올릴 때 항목을 추가합니다.
     - 쓰는 필드: brief, meta, embed, embedNative, plans(기획서 페이지 이미지), preview, loopVideo 등
   - `portfolio.docs`: 기획서 3칸 — sample-doc(명조: 동료 퀘스트 기획서, `assets/docs/dongryo/`) · sample-doc-2(가상의 게임 서브퀘스트 기획, `assets/docs/quest/`) · sample-doc-3(인챈트 인 차트)
-  - `portfolio.scripts`: 시나리오 & 내러티브 작업(기획서와 아트 사이) — script-1 무당 명明가 이야기(`assets/docs/script/`), script-2 TRPG 장편 창작 시나리오1 - 콜 오브 크툴루 「고깃덩이 왕」(`assets/docs/coc/`, 45쪽). A4 세로 PDF 는 plans 항목에 `portrait: true` → 쪽을 크게 위아래로 이어 보여 주고 왼쪽 쪽 목록이 따라 내려옴. 구역 제목은 `plansTitle`
+  - `portfolio.scripts`: 시나리오 & 내러티브 작업(기획서와 아트 사이) — script-1 무당 명明가 이야기(`assets/docs/script/`, 탭 도입부=Ⅰ 4쪽 · 전개=Ⅱ 6쪽), script-2 TRPG 장편 창작 시나리오1 - 콜 오브 크툴루 「고깃덩이 왕」(`assets/docs/coc/`, 45쪽). A4 세로 PDF 는 plans 항목에 `portrait: true` → 쪽을 크게 위아래로 이어 보여 주고 왼쪽 쪽 목록이 따라 내려옴. 구역 제목은 `plansTitle`. 세로 문서에 다음 탭이 있으면 마지막 쪽 아래 '계속 내리면 다음' 막대가 생기고, 끝에서 더 내리면(휠·터치·↓키) 다음 탭으로 넘어감(`wireNext`)
   - `portfolio.ai`: 아트 작업물
     - art-work(회사 작업물), art-chara(캐릭터 원화), art-illust(일러스트)
     - 쓰는 필드: images, `{row:[...]}`(나란히 배치), sideThumbs, detailDesc
