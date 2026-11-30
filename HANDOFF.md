@@ -47,7 +47,7 @@
     - moremustmush, highnum, sample-3(Check Matter). 빈 샘플 칸은 두지 않고, 새 프로젝트를 올릴 때 항목을 추가합니다.
     - 쓰는 필드: brief, meta, embed, embedNative, plans(기획서 페이지 이미지), preview, loopVideo 등
   - `portfolio.docs`: 기획서 3칸 — sample-doc(명조: 동료 퀘스트 기획서, `assets/docs/dongryo/`) · sample-doc-2(가상의 게임 서브퀘스트 기획, `assets/docs/quest/`) · sample-doc-3(인챈트 인 차트)
-  - `portfolio.scripts`: 시나리오 & 내러티브 작업(기획서와 아트 사이) — script-1 명씨무가明氏巫家 이야기(`assets/docs/script/`, 탭 도입부=Ⅰ 4쪽 · 전개=Ⅱ 6쪽 · 설정=Ⅲ 4쪽, 한 줄로 이어 보기), script-2 TRPG 장편 창작 시나리오1 - 콜 오브 크툴루 「고깃덩이 왕」(`assets/docs/coc/`, 45쪽). A4 세로 PDF 는 plans 항목에 `portrait: true` → 쪽을 크게 위아래로 이어 보여 주고 왼쪽 쪽 목록이 따라 내려옴. 구역 제목은 `plansTitle`. 세로 문서가 여러 편이면(모두 portrait) 한 줄로 이어 붙여 보여 주고(`JOINED`), 탭은 각 편 첫 쪽으로 이동 · 스크롤 위치에 따라 탭과 PDF 원본 링크가 바뀜
+  - `portfolio.scripts`: 시나리오 & 내러티브 작업(기획서와 아트 사이) — script-1 명씨무가明氏巫家 이야기(`assets/docs/script/`, 탭 도입부=Ⅰ 4쪽 · 전개=Ⅱ 6쪽 · 설정=Ⅲ 5쪽(Ⅲ 본문은 WeasyPrint 70 으로 원본과 같은 서식으로 다시 조판 — 낱말마다 white-space:nowrap 묶음이어야 원본처럼 띄어쓰기 단위로 줄바꿈), 한 줄로 이어 보기), script-2 TRPG 장편 창작 시나리오1 - 콜 오브 크툴루 「고깃덩이 왕」(`assets/docs/coc/`, 45쪽). A4 세로 PDF 는 plans 항목에 `portrait: true` → 쪽을 크게 위아래로 이어 보여 주고 왼쪽 쪽 목록이 따라 내려옴. 구역 제목은 `plansTitle`. 세로 문서가 여러 편이면(모두 portrait) 한 줄로 이어 붙여 보여 주고(`JOINED`), 탭은 각 편 첫 쪽으로 이동 · 스크롤 위치에 따라 탭과 PDF 원본 링크가 바뀜
   - `portfolio.ai`: 아트 작업물
     - art-work(회사 작업물), art-chara(캐릭터 원화), art-illust(일러스트)
     - 쓰는 필드: images, `{row:[...]}`(나란히 배치), sideThumbs, detailDesc
