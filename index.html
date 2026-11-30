@@ -534,6 +534,10 @@ transform:scale(1.2);}
 .rtab.is-active::before{content:"";position:absolute;top:-6px;left:50%;width:28px;height:3px;margin-left:-14px;border-radius:0 0 3px 3px;background:#f88e20;}   /* 선택 표시: 위쪽 짧은 주황 막대 */
 .rtab__dot{position:absolute;top:8px;right:12px;width:9px;height:9px;border-radius:50%;background:#f31d5d;pointer-events:none;}
 @media (max-width:480px){.rtab{min-width:100px;min-height:42px;padding:6px 18px;}}
+button.rtab{border:0;background:transparent;font-family:inherit;cursor:pointer;}
+#route-portfolio .rtabs-wrap + .band{padding-top:var(--s32);}
+.ptabs .rtab{min-width:104px;padding:8px 20px;}
+@media (max-width:560px){.ptabs .rtab{min-width:0;padding:6px 12px;font-size:14px;}}
 
 /* ============================================================
    Profile
@@ -2699,11 +2703,42 @@ var CONTENT = {
     return '<div class="grid grid--' + cols + '">' + items.map(postCard).join('') + '</div>';
   }
 
+  var PF_TABS = [['main', '포트폴리오'], ['docs', '기획서'], ['scripts', '내러티브'], ['ai', '아트']];
+  function pfMark(key) {
+    var bs = document.querySelectorAll('#route-portfolio .ptabs .rtab');
+    for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('is-active', bs[i].getAttribute('data-pf') === key);
+  }
+  var pfLock = 0;   /* 탭을 눌러 스크롤하는 동안에는 스크롤 위치로 표시를 바꾸지 않음 */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#route-portfolio .ptabs .rtab');
+    if (!b) return;
+    var key = b.getAttribute('data-pf'), sec = document.getElementById('pf-' + key);
+    if (!sec) return;
+    pfMark(key); pfLock = Date.now();
+    var top = key === 'main' ? 0 : sec.getBoundingClientRect().top + window.pageYOffset - 59;   /* 상단 바 높이만큼 띄움 */
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  });
+  window.addEventListener('scroll', function () {
+    var r = document.getElementById('route-portfolio');
+    if (!r || !r.classList.contains('is-active') || Date.now() - pfLock < 900) return;
+    var cur = 'main', y = window.innerHeight * 0.35;
+    for (var i = 0; i < PF_TABS.length; i++) {
+      var sec = document.getElementById('pf-' + PF_TABS[i][0]);
+      if (sec && sec.getBoundingClientRect().top <= y) cur = PF_TABS[i][0];
+    }
+    pfMark(cur);
+  }, { passive: true });
+
   function renderPortfolio() {
     var p = CONTENT.portfolio || {};
     var h = [];
 
-    h.push('<div class="band"><div class="wrap">');
+    /* 상단 탭(이력서/자기소개와 같은 모양) — 누르면 해당 구역으로 스크롤 */
+    h.push('<div class="wrap rtabs-wrap"><div class="rtabs ptabs" role="tablist">' + PF_TABS.map(function (t, i) {
+      return '<button type="button" class="rtab' + (i === 0 ? ' is-active' : '') + '" data-pf="' + t[0] + '">' + t[1] + '</button>';
+    }).join('') + '</div></div>');
+
+    h.push('<div class="band" id="pf-main"><div class="wrap">');
     h.push(sectionHead('gamepad', 'Portfolio', '메인 프로젝트', 'main'));
     h.push('<div class="stickwrap">' +
       '<img class="stick stick--chess" src="assets/stickers/chess.png" alt="" aria-hidden="true">' +
@@ -2714,17 +2749,17 @@ var CONTENT = {
       postGrid(p.main, 3, '메인 프로젝트 게시물', 'CONTENT.portfolio.main') + '</div>');
     h.push('</div></div>');
 
-    h.push('<div class="band band--cloud"><div class="wrap">');
+    h.push('<div class="band band--cloud" id="pf-docs"><div class="wrap">');
     h.push(sectionHead('pdf', 'Documents', '기획서', 'docs'));
     h.push(postGrid(p.docs, 4, '기획서 게시물', 'CONTENT.portfolio.docs'));
     h.push('</div></div>');
 
-    h.push('<div class="band"><div class="wrap">');
+    h.push('<div class="band" id="pf-scripts"><div class="wrap">');
     h.push(sectionHead('resume', 'Scenario & Narrative', '시나리오 & 내러티브 작업', 'scripts'));
     h.push(postGrid(p.scripts, 4, '시나리오 · 내러티브 게시물', 'CONTENT.portfolio.scripts'));
     h.push('</div></div>');
 
-    h.push('<div class="band band--cloud"><div class="wrap">');
+    h.push('<div class="band band--cloud" id="pf-ai"><div class="wrap">');
     h.push(sectionHead('video', 'Art Works', '아트 작업물', 'ai'));
     h.push(postGrid(p.ai, 3, '아트 작업물 게시물', 'CONTENT.portfolio.ai'));
     h.push('</div></div>');
