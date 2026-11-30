@@ -1161,7 +1161,7 @@ var CONTENT = {
     /* 푸터 — 오른쪽에 이름과 최종 수정 일자를 나란히 표시합니다.
        파일을 고칠 때마다 updated 날짜를 함께 바꿔 주세요. */
     footerName: '박지수',
-    updated: '2026.10.30'
+    updated: '2026.11.30'
   },
 
   /* 각 대단원 제목 밑 설명. 비우면 '상세 설명 첨부' 로 표시됩니다. */
@@ -1427,19 +1427,22 @@ var CONTENT = {
        plans: [ { title: '시나리오', portrait: true, pdf: 'assets/docs/script/파일.pdf', pages: [ { img: 'assets/docs/script/p-01.webp' }, … ] } ] */
     scripts: [
       {
-        id: 'script-1', title: '무당 명明가 이야기',
-        tagline: '무당 가문의 이복형제 이야기를 담은\n동양풍 시나리오', kind: 'script', thumb: 'assets/docs/script/thumb-v3.webp',
+        id: 'script-1', title: '명씨무가明氏巫家 이야기',
+        tagline: '명문 무당 가문 명씨의 서자,\n명 유룡의 이야기를 담은 동양풍 시나리오', kind: 'script', thumb: 'assets/docs/script/thumb-v4.webp',
+        taglineBreaks: true,
         tags: ['시나리오', '동양풍', '내러티브'],
         meta: [
           { label: '장르', value: '동양풍 시나리오' },
-          { label: '분량', value: 'A4 10쪽 (Ⅰ 도입부 4쪽 · Ⅱ 전개 6쪽)' }
+          { label: '분량', value: 'A4 14쪽 (Ⅰ 도입부 4쪽 · Ⅱ 전개 6쪽 · Ⅲ 설정 4쪽)' }
         ],
         plansTitle: '시나리오',
         plans: [
-          { title: '도입부', portrait: true, pdf: 'assets/docs/script/무당명가이야기_1.pdf',
-            pages: ['1-v3', 2, 3, 4].map(function (n) { return { img: 'assets/docs/script/page-' + n + '.webp' }; }) },
-          { title: '전개', portrait: true, pdf: 'assets/docs/script/무당명가이야기_2.pdf',
-            pages: [1, 2, 3, 4, 5, 6].map(function (n) { return { img: 'assets/docs/script/ii-page-' + n + '.webp' }; }) }
+          { title: '도입부', portrait: true, pdf: 'assets/docs/script/명씨무가이야기_1.pdf',
+            pages: ['1-v4', 2, 3, 4].map(function (n) { return { img: 'assets/docs/script/page-' + n + '.webp' }; }) },
+          { title: '전개', portrait: true, pdf: 'assets/docs/script/명씨무가이야기_2.pdf',
+            pages: [1, 2, 3, 4, 5, 6].map(function (n) { return { img: 'assets/docs/script/ii2-page-' + n + '.webp' }; }) },
+          { title: '설정', portrait: true, pdf: 'assets/docs/script/명씨무가이야기_3.pdf',
+            pages: [1, 2, 3, 4].map(function (n) { return { img: 'assets/docs/script/iii-page-' + n + '.webp' }; }) }
         ]
       },
       {

@@ -47,7 +47,7 @@
     - moremustmush, highnum, sample-3(Check Matter). 빈 샘플 칸은 두지 않고, 새 프로젝트를 올릴 때 항목을 추가합니다.
     - 쓰는 필드: brief, meta, embed, embedNative, plans(기획서 페이지 이미지), preview, loopVideo 등
   - `portfolio.docs`: 기획서 3칸 — sample-doc(명조: 동료 퀘스트 기획서, `assets/docs/dongryo/`) · sample-doc-2(가상의 게임 서브퀘스트 기획, `assets/docs/quest/`) · sample-doc-3(인챈트 인 차트)
-  - `portfolio.scripts`: 시나리오 & 내러티브 작업(기획서와 아트 사이) — script-1 무당 명明가 이야기(`assets/docs/script/`, 탭 도입부=Ⅰ 4쪽 · 전개=Ⅱ 6쪽), script-2 TRPG 장편 창작 시나리오1 - 콜 오브 크툴루 「고깃덩이 왕」(`assets/docs/coc/`, 45쪽). A4 세로 PDF 는 plans 항목에 `portrait: true` → 쪽을 크게 위아래로 이어 보여 주고 왼쪽 쪽 목록이 따라 내려옴. 구역 제목은 `plansTitle`. 세로 문서가 여러 편이면(모두 portrait) 한 줄로 이어 붙여 보여 주고(`JOINED`), 탭은 각 편 첫 쪽으로 이동 · 스크롤 위치에 따라 탭과 PDF 원본 링크가 바뀜
+  - `portfolio.scripts`: 시나리오 & 내러티브 작업(기획서와 아트 사이) — script-1 명씨무가明氏巫家 이야기(`assets/docs/script/`, 탭 도입부=Ⅰ 4쪽 · 전개=Ⅱ 6쪽 · 설정=Ⅲ 4쪽, 한 줄로 이어 보기), script-2 TRPG 장편 창작 시나리오1 - 콜 오브 크툴루 「고깃덩이 왕」(`assets/docs/coc/`, 45쪽). A4 세로 PDF 는 plans 항목에 `portrait: true` → 쪽을 크게 위아래로 이어 보여 주고 왼쪽 쪽 목록이 따라 내려옴. 구역 제목은 `plansTitle`. 세로 문서가 여러 편이면(모두 portrait) 한 줄로 이어 붙여 보여 주고(`JOINED`), 탭은 각 편 첫 쪽으로 이동 · 스크롤 위치에 따라 탭과 PDF 원본 링크가 바뀜
   - `portfolio.ai`: 아트 작업물
     - art-work(회사 작업물), art-chara(캐릭터 원화), art-illust(일러스트)
     - 쓰는 필드: images, `{row:[...]}`(나란히 배치), sideThumbs, detailDesc
@@ -73,7 +73,7 @@
 - **강조색:** 주황 #f88e20, 빨강 #f31d5d
 - **프로필 대표 프로젝트(bento):**
   - 1번 More Must Mush: 썸네일 7초 → 플레이 영상 3편 슬라이드, 아래에 진행 게이지
-  - 현재 순서(`about.featured`): More Must Mush · 명조: 동료 퀘스트 기획서(sample-doc) · 무당 명明가 이야기(script-1) · 캐릭터 원화(art-chara)
+  - 현재 순서(`about.featured`): More Must Mush · 명조: 동료 퀘스트 기획서(sample-doc) · 명씨무가明氏巫家 이야기(script-1) · 캐릭터 원화(art-chara)
   - 2번 자리에 `brief` 가 있는 게시물(High Num)을 두면 플레이 영상 → 썸네일 7초 반복(`armLoop2`) + 왼쪽 흰 그라데이션 정보 카드로 바뀝니다. 지금 2번(sample-doc)은 일반 카드(원래 썸네일).
   - `featThumb` 는 작은 카드(3·4번)에서만 씁니다. 작은 카드 제목은 자리가 모자라면 종류 표시 아래 줄로 내려갑니다.
 - **이력서/자기소개 전환 버튼:** 어두운 알약 모양이고, 선택된 쪽 위에 주황 막대가 붙습니다.
