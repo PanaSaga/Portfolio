@@ -863,15 +863,19 @@ img.ppage__img{display:block;}
 .pv-page img{width:100%;height:100%;object-fit:contain;display:block;}
 /* A4 세로 문서(시나리오 · 내러티브) — 읽기 좋게 크게, 쪽을 위아래로 이어 붙여 페이지 스크롤로 넘김. 왼쪽 쪽 목록은 따라 내려옴 */
 .planner__grid--portrait .planner__view{width:min(860px,100%);justify-self:center;background:transparent;overflow:visible;border-radius:0;}
-.planner__grid--portrait .planner__scroll{aspect-ratio:auto;overflow:visible;scroll-snap-type:none;}
+.planner__grid--portrait{--pv-h:min(calc(100vh - 150px),1100px);}
+.planner__grid--portrait .planner__scroll{aspect-ratio:auto;height:var(--pv-h);overflow-y:auto;scroll-snap-type:none;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:var(--mist) transparent;border-radius:var(--r-card);}
+.planner__grid--portrait .planner__scroll::-webkit-scrollbar{display:block;width:6px;}
+.planner__grid--portrait .planner__scroll::-webkit-scrollbar-thumb{background:var(--mist);border-radius:3px;}
 .planner__grid--portrait .pv-page{aspect-ratio:210/297;border-radius:var(--r-card);overflow:hidden;box-shadow:0 1px 0 var(--ash),0 6px 18px rgba(40,30,80,.06);}
 .planner__grid--portrait .pv-page + .pv-page{margin-top:var(--s24);}
-@media (min-width:820px){.planner__grid--portrait .planner__list{position:sticky;top:84px;max-height:calc(100vh - 110px);}}
+@media (min-width:820px){.planner__grid--portrait .planner__list{max-height:var(--pv-h);overscroll-behavior:contain;}}
 .planner__grid--portrait .ppage__img{aspect-ratio:210/297;}
 /* 페이지 이동(이어 보기) — 쪽 보기 오른쪽 위, 스크롤해도 따라옴 */
-.pjump{position:sticky;top:84px;height:0;z-index:5;}
+.pjump{position:absolute;top:0;right:14px;height:0;z-index:5;}   /* 쪽 보기 칸 오른쪽 위(칸 안 스크롤과 상관없이 고정) */
 .pjump__in{position:absolute;right:16px;top:16px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;}
-.pjump__btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:var(--r-pill);border:1px solid var(--ash);
+.pjump__btn{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:7px 14px;border-radius:var(--r-pill);border:1px solid var(--ash);
   background:rgba(255,255,255,.92);color:var(--graphite);font-size:var(--text-body-sm);font-weight:600;cursor:pointer;
   box-shadow:0 2px 10px rgba(40,30,80,.08);transition:border-color .15s ease,color .15s ease;}
 .pjump__btn:hover{border-color:var(--violet);color:var(--violet-deep);}
@@ -2859,7 +2863,8 @@ var CONTENT = {
   });
   function jumpPart(pi) {
     var v = document.querySelector('#plannerGrid .pv-page[data-part="' + pi + '"]');
-    if (v) window.scrollTo({ top: v.getBoundingClientRect().top + window.pageYOffset - 84, behavior: 'smooth' });
+    var sc = document.getElementById('planScroll');
+    if (v && sc) sc.scrollTo({ top: v.offsetTop - sc.offsetTop, behavior: 'smooth' });
   }
   /* 왼쪽 썸네일 ↔ 오른쪽 스크롤 동기화 */
   function wirePages(grid) {
@@ -2867,7 +2872,7 @@ var CONTENT = {
     var thumbs = grid.querySelectorAll('[data-page]');
     var views = scroll ? scroll.querySelectorAll('[data-pv]') : [];
     if (!scroll) return;
-    var flow = grid.classList.contains('planner__grid--portrait');   /* 세로 문서: 창 스크롤로 넘김 */
+    var flow = false;   /* 세로 문서도 칸 안에서 스크롤 */
     var plist = grid.querySelector('.planner__list');
     function mark(i) {
       for (var k = 0; k < thumbs.length; k++) {
@@ -2875,8 +2880,8 @@ var CONTENT = {
       }
       if (JOINED && views[i]) markPlanTab(Number(views[i].getAttribute('data-part')));
       /* 세로 문서: 따라 내려오는 쪽 목록에서 지금 쪽이 보이도록 목록만 스크롤 */
-      if (flow && plist && thumbs[i] && getComputedStyle(plist).position === 'sticky') {
-        var t = thumbs[i], top = t.offsetTop;   /* 목록이 sticky 라 offsetParent = 목록 */
+      if (plist && thumbs[i] && plist.scrollHeight > plist.clientHeight + 4 && getComputedStyle(plist).overflowY !== 'visible') {
+        var t = thumbs[i], top = t.getBoundingClientRect().top - plist.getBoundingClientRect().top + plist.scrollTop;
         if (top < plist.scrollTop || top + t.offsetHeight > plist.scrollTop + plist.clientHeight)
           plist.scrollTop = top - (plist.clientHeight - t.offsetHeight) / 2;
       }
