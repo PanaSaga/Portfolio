@@ -730,6 +730,8 @@ mark.hl{background:var(--px3);color:inherit;padding:1px 4px;border-radius:3px;bo
 .post__head .post-kind{flex:0 0 auto;}
 .post__title{display:block;font-size:var(--text-body);font-weight:600;letter-spacing:-.02em;line-height:1.35;
   min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.post__head{flex-wrap:wrap;row-gap:4px;}   /* 좁은 카드에서 종류 표시가 길면 제목은 다음 줄로 */
+.post__head .post__title{flex:1 1 7em;}
 .post__desc{margin-top:6px;color:var(--slate);font-size:13px;line-height:1.55;}
 
 /* 납작한 프로젝트 카드 — 왼쪽 대표 이미지, 오른쪽 제목/설명 */
@@ -2595,7 +2597,7 @@ var CONTENT = {
   /* ================================================================
    *  3. Portfolio — 게시물 목록(3열 / 4열) + 상세
    * ================================================================ */
-  var KIND_LABEL = { project: 'PROJECT', pdf: 'PDF', site: 'SITE', game: 'PLAY', image: 'IMAGE', doc: 'DOC', script: 'SCRIPT' };
+  var KIND_LABEL = { project: 'PROJECT', pdf: 'PDF', site: 'SITE', game: 'PLAY', image: 'IMAGE', doc: 'DOC', script: 'NARRATIVE' };
   var KIND_ICON  = { project: 'project', pdf: 'pdf', site: 'video', game: 'gamepad', image: 'video', doc: 'resume', script: 'resume' };
 
   function hoverList(p) { return hasList(p.hover) ? p.hover : (has(p.hover) ? [p.hover] : []); }
