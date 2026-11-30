@@ -862,17 +862,8 @@ img.ppage__img{display:block;}
 .planner__grid--portrait .pv-page + .pv-page{margin-top:var(--s24);}
 @media (min-width:820px){.planner__grid--portrait .planner__list{position:sticky;top:84px;max-height:calc(100vh - 110px);}}
 .planner__grid--portrait .ppage__img{aspect-ratio:210/297;}
-.planner__next{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:var(--s24);padding:18px 16px 20px;
-  border:1px dashed var(--ash);border-radius:var(--r-card);background:var(--surface);color:var(--slate);font-size:var(--text-body-sm);cursor:pointer;overflow:hidden;
-  transition:border-color .15s ease,color .15s ease;}
-.planner__next b{color:var(--violet-deep);font-weight:700;}
-.planner__next:hover{border-color:var(--violet);color:var(--violet-deep);}
-.planner__next-ico{color:#f88e20;font-weight:700;font-size:18px;line-height:1;animation:nextBob 1.4s ease-in-out infinite;}
-.planner__next-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent;}
-.planner__next-bar i{display:block;height:100%;background:#f88e20;transform:scaleX(0);transform-origin:left center;transition:transform .12s linear;}
-@keyframes nextBob{0%,100%{transform:translateY(0);}50%{transform:translateY(3px);}}
-@media (prefers-reduced-motion:reduce){.planner__next-ico{animation:none;}}
-
+.ppage__part{font-size:var(--text-caption);font-weight:700;color:var(--violet-deep);padding:6px 2px 0;}
+.ppage__part:not(:first-child){margin-top:var(--s12);border-top:1px solid var(--ash);padding-top:var(--s12);}
 /* 세로형 웹빌드(모바일 게임) — 전체 폭을 쓰지 않고 가운데 세로 프레임으로 크게 */
 .webplay__frame--portrait{width:auto;aspect-ratio:1024/1536;height:min(74vh,720px);max-width:94vw;
   margin-left:auto;margin-right:auto;background:#cfe9d8;}
@@ -2747,79 +2738,49 @@ var CONTENT = {
   }
 
   var PLANS = [];
+  var JOINED = false;   /* 세로 문서 여러 편 → 한 줄로 이어 보기(탭 = 각 편 첫 쪽으로 이동) */
   function paintPlanner(pi) {
     var grid = document.getElementById('plannerGrid');
     if (!grid) return;
-    var pl = PLANS[pi] || {};
-    var pages = pl.pages || [];
+    var pl, pages;
+    if (JOINED) {
+      pl = { portrait: true, pdf: PLANS[0].pdf }; pages = [];
+      PLANS.forEach(function (p, k) { (p.pages || []).forEach(function (d, j) { pages.push({ img: d.img, part: k, n: j + 1 }); }); });
+    } else {
+      pl = PLANS[pi] || {};
+      pages = (pl.pages || []).map(function (d, j) { return { img: d.img, n: j + 1 }; });
+    }
     grid.classList.toggle('planner__grid--portrait', !!pl.portrait);   /* A4 세로 문서 */
     grid.innerHTML =
       (has(pl.pdf) ? '<a class="planner__pdf" ' + linkAttrs(pl.pdf) + '>' + pico('pdf') + 'PDF 원본 보기</a>' : '') +
       '<div class="planner__list">' + pages.map(function (d, i) {
-        return '<button type="button" class="ppage' + (i === 0 ? ' is-on' : '') + '" data-page="' + i + '">' +
-          (has(d.img) ? '<img class="ppage__img" src="' + esc(d.img) + '" alt="' + (i + 1) + '쪽" loading="lazy">'
-                      : '<span class="ppage__img">' + (i + 1) + '쪽</span>') +
-          '<span class="ppage__n">' + (i + 1) + '</span></button>';
+        return (JOINED && d.n === 1 ? '<div class="ppage__part">' + esc(PLANS[d.part].title || '') + '</div>' : '') +
+          '<button type="button" class="ppage' + (i === 0 ? ' is-on' : '') + '" data-page="' + i + '">' +
+          (has(d.img) ? '<img class="ppage__img" src="' + esc(d.img) + '" alt="' + d.n + '쪽" loading="lazy">'
+                      : '<span class="ppage__img">' + d.n + '쪽</span>') +
+          '<span class="ppage__n">' + d.n + '</span></button>';
       }).join('') + '</div>' +
       '<div class="planner__view"><div class="planner__scroll" id="planScroll">' +
         pages.map(function (d, i) {
-          return '<div class="pv-page" data-pv="' + i + '">' +
-            (has(d.img) ? '<img src="' + esc(d.img) + '" alt="' + (i + 1) + '쪽" loading="lazy">'
-                        : '<span>' + (i + 1) + '쪽 — 왼쪽 페이지의 img 경로를 넣으면 여기에 크게 표시됩니다.</span>') +
+          return '<div class="pv-page" data-pv="' + i + '"' + (JOINED ? ' data-part="' + d.part + '"' : '') + '>' +
+            (has(d.img) ? '<img src="' + esc(d.img) + '" alt="' + d.n + '쪽" loading="lazy">'
+                        : '<span>' + d.n + '쪽 — 왼쪽 페이지의 img 경로를 넣으면 여기에 크게 표시됩니다.</span>') +
             '</div>';
-        }).join('') + '</div>' +
-        (pl.portrait && PLANS[pi + 1]
-          ? '<button type="button" class="planner__next">' +
-              '<span class="planner__next-t">계속 내리면 다음 · <b>' + esc(PLANS[pi + 1].title || '') + '</b></span>' +
-              '<span class="planner__next-ico" aria-hidden="true">↓</span><span class="planner__next-bar" aria-hidden="true"><i></i></span></button>'
-          : '') + '</div>';
+        }).join('') + '</div></div>';
     wirePages(grid);
-    wireNext(grid, pi);
+    markPlanTab(JOINED ? 0 : pi);
+  }
+  function markPlanTab(pi) {
     var tabs = document.querySelectorAll('[data-plan]');
     for (var k = 0; k < tabs.length; k++) {
       tabs[k].classList.toggle('on', Number(tabs[k].getAttribute('data-plan')) === pi);
     }
+    var a = document.querySelector('#plannerGrid .planner__pdf');   /* PDF 원본 = 지금 보는 편 */
+    if (a && JOINED && PLANS[pi] && has(PLANS[pi].pdf)) a.setAttribute('href', PLANS[pi].pdf);
   }
-  /* 세로 문서: 마지막 쪽까지 내린 뒤 더 내리면(휠·터치) 다음 탭으로. 아래 안내 버튼을 눌러도 넘어감 */
-  var NEXT_OFF = null;
-  function wireNext(grid, pi) {
-    if (NEXT_OFF) { NEXT_OFF(); NEXT_OFF = null; }
-    var btn = grid.querySelector('.planner__next');
-    if (!btn) return;
-    var bar = btn.querySelector('.planner__next-bar i'), acc = 0, ty = null, done = false, decay = 0, NEED = 260;
-    function set() { if (bar) bar.style.transform = 'scaleX(' + Math.min(1, acc / NEED) + ')'; }
-    function go() {
-      if (done) return; done = true; off();
-      var sec = grid.closest('.planner') || grid;
-      paintPlanner(pi + 1);
-      window.scrollTo({ top: sec.getBoundingClientRect().top + window.pageYOffset - 70, behavior: 'smooth' });
-    }
-    function ready() {   /* 안내 버튼이 화면 안에 다 보일 때만 */
-      if (!document.body.contains(btn)) { off(); return false; }
-      var r = btn.getBoundingClientRect();
-      return r.height > 0 && r.top >= 0 && r.bottom <= window.innerHeight + 2;
-    }
-    function push(d) {
-      if (!ready()) { if (acc) { acc = 0; set(); } return; }
-      acc = Math.max(0, acc + d); set();
-      if (acc >= NEED) { go(); return; }
-      clearTimeout(decay); decay = setTimeout(function () { acc = 0; set(); }, 800);
-    }
-    function onWheel(e) { if (e.deltaY > 0) push(e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY); }
-    function onTs(e) { ty = e.touches && e.touches[0] ? e.touches[0].clientY : null; }
-    function onTm(e) { if (ty == null || !e.touches[0]) return; var y = e.touches[0].clientY; if (ty > y) push((ty - y) * 1.6); ty = y; }
-    function onKey(e) { if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') push(NEED / 2); }
-    function off() {
-      window.removeEventListener('wheel', onWheel); window.removeEventListener('touchstart', onTs);
-      window.removeEventListener('touchmove', onTm); window.removeEventListener('keydown', onKey);
-      clearTimeout(decay);
-    }
-    btn.addEventListener('click', go);
-    window.addEventListener('wheel', onWheel, { passive: true });
-    window.addEventListener('touchstart', onTs, { passive: true });
-    window.addEventListener('touchmove', onTm, { passive: true });
-    window.addEventListener('keydown', onKey);
-    NEXT_OFF = off;
+  function jumpPart(pi) {
+    var v = document.querySelector('#plannerGrid .pv-page[data-part="' + pi + '"]');
+    if (v) window.scrollTo({ top: v.getBoundingClientRect().top + window.pageYOffset - 84, behavior: 'smooth' });
   }
   /* 왼쪽 썸네일 ↔ 오른쪽 스크롤 동기화 */
   function wirePages(grid) {
@@ -2833,6 +2794,7 @@ var CONTENT = {
       for (var k = 0; k < thumbs.length; k++) {
         thumbs[k].classList.toggle('is-on', Number(thumbs[k].getAttribute('data-page')) === i);
       }
+      if (JOINED && views[i]) markPlanTab(Number(views[i].getAttribute('data-part')));
       /* 세로 문서: 따라 내려오는 쪽 목록에서 지금 쪽이 보이도록 목록만 스크롤 */
       if (flow && plist && thumbs[i] && getComputedStyle(plist).position === 'sticky') {
         var t = thumbs[i], top = t.offsetTop;   /* 목록이 sticky 라 offsetParent = 목록 */
@@ -2872,7 +2834,7 @@ var CONTENT = {
     if (!PLANS.length) return;
     var tabs = document.querySelectorAll('[data-plan]');
     for (var i = 0; i < tabs.length; i++) {
-      (function (idx) { tabs[idx].addEventListener('click', function () { paintPlanner(idx); }); })(
+      (function (idx) { tabs[idx].addEventListener('click', function () { if (JOINED) jumpPart(idx); else paintPlanner(idx); }); })(
         Number(tabs[i].getAttribute('data-plan')));
     }
     paintPlanner(0);   /* 눌러본 게 없으면 첫 기획서 */
@@ -2971,8 +2933,9 @@ var CONTENT = {
       h.push('<div class="planner__grid" id="plannerGrid"></div>');
       h.push('</section>');
       PLANS = planList;
+      JOINED = planList.length > 1 && planList.every(function (pl) { return pl.portrait; });
     } else {
-      PLANS = [];
+      PLANS = []; JOINED = false;
     }
 
     /* 이미지 여러 장 (아트 작업물) — 1열로 크게, 16:9(1920×1080) 비율, 누르면 새 탭에서 원본 */
