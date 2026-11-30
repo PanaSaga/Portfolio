@@ -1469,7 +1469,7 @@ var CONTENT = {
        plans: [ { title: '시나리오', portrait: true, pdf: 'assets/docs/script/파일.pdf', pages: [ { img: 'assets/docs/script/p-01.webp' }, … ] } ] */
     scripts: [
       {
-        id: 'script-1', title: '명씨무가明氏巫家의 서자 이야기',
+        id: 'script-1', title: '명씨무가明氏巫家의\n서자 이야기',   /* \n = 제목 줄바꿈(카드 · 대표 프로젝트 · 게시물) */
         tagline: '명문 무당 가문 명씨의 서자,\n명 유룡의 이야기를 담은 동양풍 시나리오', kind: 'script', thumb: 'assets/docs/script/thumb-v5.webp',
         taglineBreaks: true,
         hoverNote: '우리는 유有가 삶이며 무無가 끝이라 여긴다.\n허나 무에서 유로 흐르는 것이 곧 시작이고,\n유에서 무로 흐르는 것이 끝일지니.\n\n오히려 무가 삶의 시작점이고 유가 끝의 시발점이니라.',   /* 카드에 마우스를 올리면 뜨는 작은 탭 */
@@ -2361,7 +2361,7 @@ var CONTENT = {
         media +
         '<span class="bcard__b">' +
           '<span class="bcard__head">' + (kind ? '<span class="bcard__kind kind--' + esc(it.kind) + '">' + esc(kind) + '</span>' : '') +
-            '<span class="bcard__t">' + txt(it.featTitle || it.title, '게시물 제목') + '</span></span>' +   /* featTitle: 대표 프로젝트 카드 전용 제목(선택) */
+            '<span class="bcard__t">' + txt(it.featTitle || it.title, '게시물 제목').replace(/\n/g, '<br>') + '</span></span>' +   /* featTitle: 대표 프로젝트 카드 전용 제목(선택) */
           '<span class="bcard__d">' + txt(it.tagline, '한 줄 설명').replace(/\n/g, '<br>') + '</span></span>' +
         '</a>';
     }
@@ -2742,7 +2742,7 @@ var CONTENT = {
         : imgOr(p.thumb, p.title || '', 'post-thumb', 'post-thumb-ph', '대표 이미지')) +
       '<span class="post__head">' +
         (kind ? '<span class="post-kind kind--' + esc(p.kind) + '">' + pico(KIND_ICON[p.kind] || 'project') + '<span class="kind__t">' + esc(kind) + '</span></span>' : '') +
-        '<span class="post__title">' + txt(p.title, '게시물 제목') + '</span>' +
+        '<span class="post__title">' + txt(p.title, '게시물 제목').replace(/\n/g, '<br>') + '</span>' +
       '</span>' +
       '<p class="post__desc">' + txt(p.tagline, '한 줄 설명').replace(/\n/g, '<br>') + '</p>' +
       (hasList(p.tags) ? '<div style="margin-top:10px">' + chips(p.tags, 'chip--xs') + '</div>' : '') +
@@ -2984,7 +2984,7 @@ var CONTENT = {
     /* 제목 옆 대표 이미지 + 정보 목록 */
     h.push('<header class="detail__head' + (hasList(m.meta) ? '' : ' detail__head--bare') + '">');
     h.push(imgOr(m.thumb, m.title || '', 'detail__thumb', 'detail__thumb-ph', '대표 이미지'));
-    h.push('<div><h1 class="detail__title">' + twoTone(m.title, '게시물 제목') + '</h1>' +
+    h.push('<div><h1 class="detail__title">' + txt(m.title, '게시물 제목').replace(/\n/g, '<br>') + '</h1>' +
       '<p class="detail__tagline' + (has(m.detailDesc) ? ' detail__tagline--fit' : '') + '">' + (has(m.detailDesc) ? esc(m.detailDesc).replace(/\n/g, '<br>') : txt(m.tagline, '한 줄 설명').replace(/\n/g, m.taglineBreaks ? '<br>' : ' ')) + '</p>' +
       (hasList(m.sideThumbs) ? '<div class="detail__side">' + m.sideThumbs.map(function (u) { return '<img src="' + esc(u) + '" alt="" loading="lazy">'; }).join('') + '</div>' : '') +
       (hasList(m.meta)
