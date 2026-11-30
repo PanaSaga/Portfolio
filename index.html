@@ -1438,6 +1438,23 @@ var CONTENT = {
           { title: '무당 명明가 이야기', portrait: true, pdf: 'assets/docs/script/무당명가이야기.pdf',
             pages: ['1-v2', 2, 3, 4].map(function (n) { return { img: 'assets/docs/script/page-' + n + '.webp' }; }) }
         ]
+      },
+      {
+        id: 'script-2', title: 'TRPG 장편 창작 시나리오1 - 콜\u00A0오브\u00A0크툴루',   /* \u00A0: '콜 오브 크툴루'가 줄바꿈으로 갈라지지 않게 */
+        tagline: '아컴 시를 떠도는 괴담,\n‘식인병’의 진상을 쫓는 탐사', kind: 'script', thumb: 'assets/docs/coc/thumb.webp',
+        tags: ['TRPG', '콜 오브 크툴루', '호러'],
+        meta: [
+          { label: '시나리오', value: '고깃덩이 왕' },
+          { label: '룰',       value: '콜 오브 크툴루 (CoC)' },
+          { label: '인원',     value: '3~5인' },
+          { label: '분량',     value: 'A4 45쪽 · GM용' },
+          { label: '주의',     value: '식인 · 살해 · 텍스트 고어 묘사 포함' }
+        ],
+        plansTitle: '시나리오',
+        plans: [
+          { title: '고깃덩이 왕', portrait: true, pdf: 'assets/docs/coc/TRPG_CoC_고깃덩이왕.pdf',
+            pages: Array.apply(null, { length: 45 }).map(function (_, i) { return { img: 'assets/docs/coc/page-' + (i + 1) + '.webp' }; }) }
+        ]
       }
     ],
 
@@ -2751,9 +2768,16 @@ var CONTENT = {
     var views = scroll ? scroll.querySelectorAll('[data-pv]') : [];
     if (!scroll) return;
     var flow = grid.classList.contains('planner__grid--portrait');   /* 세로 문서: 창 스크롤로 넘김 */
+    var plist = grid.querySelector('.planner__list');
     function mark(i) {
       for (var k = 0; k < thumbs.length; k++) {
         thumbs[k].classList.toggle('is-on', Number(thumbs[k].getAttribute('data-page')) === i);
+      }
+      /* 세로 문서: 따라 내려오는 쪽 목록에서 지금 쪽이 보이도록 목록만 스크롤 */
+      if (flow && plist && thumbs[i] && getComputedStyle(plist).position === 'sticky') {
+        var t = thumbs[i], top = t.offsetTop;   /* 목록이 sticky 라 offsetParent = 목록 */
+        if (top < plist.scrollTop || top + t.offsetHeight > plist.scrollTop + plist.clientHeight)
+          plist.scrollTop = top - (plist.clientHeight - t.offsetHeight) / 2;
       }
     }
     for (var i = 0; i < thumbs.length; i++) {
