@@ -1453,7 +1453,8 @@ var CONTENT = {
       },
       {
         id: 'script-2', title: 'TRPG 장편 창작 시나리오1 - 콜\u00A0오브\u00A0크툴루',   /* \u00A0: '콜 오브 크툴루'가 줄바꿈으로 갈라지지 않게 */
-        tagline: '아컴 시를 떠도는 괴담,\n‘식인병’의 진상을 쫓는 탐사', kind: 'script', thumb: 'assets/docs/coc/thumb.webp',
+        tagline: 'TRPG 콜 오브 크툴루 기반\n아컴 시를 떠도는 괴담, ‘식인병’의 진상을 쫓는\n어반 판타지 코즈믹호러 수사극', kind: 'script', thumb: 'assets/docs/coc/thumb.webp',
+        taglineBreaks: true,   /* 상세 제목 밑 소제목도 줄바꿈 그대로 */
         tags: ['TRPG', '콜 오브 크툴루', '호러'],
         meta: [
           { label: '시나리오', value: '고깃덩이 왕' },
@@ -2892,7 +2893,7 @@ var CONTENT = {
     h.push('<header class="detail__head' + (hasList(m.meta) ? '' : ' detail__head--bare') + '">');
     h.push(imgOr(m.thumb, m.title || '', 'detail__thumb', 'detail__thumb-ph', '대표 이미지'));
     h.push('<div><h1 class="detail__title">' + twoTone(m.title, '게시물 제목') + '</h1>' +
-      '<p class="detail__tagline' + (has(m.detailDesc) ? ' detail__tagline--fit' : '') + '">' + (has(m.detailDesc) ? esc(m.detailDesc).replace(/\n/g, '<br>') : txt(m.tagline, '한 줄 설명').replace(/\n/g, ' ')) + '</p>' +
+      '<p class="detail__tagline' + (has(m.detailDesc) ? ' detail__tagline--fit' : '') + '">' + (has(m.detailDesc) ? esc(m.detailDesc).replace(/\n/g, '<br>') : txt(m.tagline, '한 줄 설명').replace(/\n/g, m.taglineBreaks ? '<br>' : ' ')) + '</p>' +
       (hasList(m.sideThumbs) ? '<div class="detail__side">' + m.sideThumbs.map(function (u) { return '<img src="' + esc(u) + '" alt="" loading="lazy">'; }).join('') + '</div>' : '') +
       (hasList(m.meta)
         ? '<ul class="dmeta">' + m.meta.map(function (f) {
