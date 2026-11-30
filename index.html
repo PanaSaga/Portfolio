@@ -472,7 +472,7 @@ transform:scale(1.2);}
 .bcard--sm .bcard__t{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .bcard--sm .bcard__d{display:none;}
 .bcard--sm .bcard__head{flex-wrap:wrap;row-gap:4px;min-width:0;}   /* 종류 표시가 길어 제목 자리가 모자라면 제목은 다음 줄로(잘리지 않게) */
-.bcard--sm .bcard__t{flex:1 1 8.5em;min-width:0;}
+.bcard--sm .bcard__t{flex:1 1 8.5em;min-width:0;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.35;}
 /* 대표 2: 썸네일(영상)을 오른쪽으로 줄이고 왼쪽에 흰 그라데이션 + 팀·역할·제작 기간 */
 .bcard__media--b2{position:relative;background:#000;}   /* 썸네일 뒷배경 검정 */
 .bcard__media--b2 > .bcard__thumb{position:absolute;top:0;bottom:0;right:0;left:auto;width:66%;height:100%;max-width:none;object-fit:cover;}
@@ -754,7 +754,7 @@ mark.hl{background:var(--px3);color:inherit;padding:1px 4px;border-radius:3px;bo
 .post__title{display:block;font-size:var(--text-body);font-weight:600;letter-spacing:-.02em;line-height:1.35;
   min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .post__head{flex-wrap:wrap;row-gap:4px;}   /* 좁은 카드에서 종류 표시가 길면 제목은 다음 줄로 */
-.post__head .post__title{flex:1 1 7em;}
+.post__head .post__title{flex:1 1 7em;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;}   /* 긴 제목은 두 줄까지 */
 .post__desc{margin-top:6px;color:var(--slate);font-size:13px;line-height:1.55;}
 
 /* 납작한 프로젝트 카드 — 왼쪽 대표 이미지, 오른쪽 제목/설명 */
@@ -1462,12 +1462,12 @@ var CONTENT = {
       //   meta: [], links: [ { label: 'PDF 열기', href: 'assets/docs/파일.pdf' } ], sections: [] }
     ],
 
-    /* 시나리오 & 내러티브 작업 — A4 세로 PDF. plans 의 각 항목에 portrait: true 를 넣으면 세로 보기 화면으로 표시
+    /* 시나리오 & 내러티브 개인작 — A4 세로 PDF. plans 의 각 항목에 portrait: true 를 넣으면 세로 보기 화면으로 표시
        plans: [ { title: '시나리오', portrait: true, pdf: 'assets/docs/script/파일.pdf', pages: [ { img: 'assets/docs/script/p-01.webp' }, … ] } ] */
     scripts: [
       {
-        id: 'script-1', title: '명씨무가明氏巫家 이야기',
-        tagline: '명문 무당 가문 명씨의 서자,\n명 유룡의 이야기를 담은 동양풍 시나리오', kind: 'script', thumb: 'assets/docs/script/thumb-v4.webp',
+        id: 'script-1', title: '명씨무가明氏巫家의 서자 이야기',
+        tagline: '명문 무당 가문 명씨의 서자,\n명 유룡의 이야기를 담은 동양풍 시나리오', kind: 'script', thumb: 'assets/docs/script/thumb-v5.webp',
         taglineBreaks: true,
         hoverNote: '우리는 유有가 삶이며 무無가 끝이라 여긴다.\n허나 무에서 유로 흐르는 것이 곧 시작이고,\n유에서 무로 흐르는 것이 끝일지니.\n\n오히려 무가 삶의 시작점이고 유가 끝의 시발점이니라.',   /* 카드에 마우스를 올리면 뜨는 작은 탭 */
         tags: ['시나리오', '동양풍', '내러티브'],
@@ -1477,18 +1477,19 @@ var CONTENT = {
         ],
         plansTitle: '시나리오',
         plans: [
-          { title: '도입부', portrait: true, pdf: 'assets/docs/script/명씨무가이야기_1.pdf?v=2',
-            pages: ['page-1-v4', 'i2-page-2', 'i2-page-3', 'i2-page-4'].map(function (n) { return { img: 'assets/docs/script/' + n + '.webp' }; }) },
-          { title: '전개', portrait: true, pdf: 'assets/docs/script/명씨무가이야기_2.pdf?v=3',
-            pages: [1, 2, 3, 4, 5, 6].map(function (n) { return { img: 'assets/docs/script/ii4-page-' + n + '.webp' }; }) },
-          { title: '비하인드', portrait: true, pdf: 'assets/docs/script/명씨무가이야기_3.pdf?v=3',
-            pages: [1, 2, 3, 4, 5].map(function (n) { return { img: 'assets/docs/script/iii3-page-' + n + '.webp' }; }) }
+          { title: '도입부', portrait: true, pdf: 'assets/docs/script/명씨무가이야기_1.pdf?v=3',
+            pages: ['page-1-v5', 'i2-page-2', 'i2-page-3', 'i2-page-4'].map(function (n) { return { img: 'assets/docs/script/' + n + '.webp' }; }) },
+          { title: '전개', portrait: true, pdf: 'assets/docs/script/명씨무가이야기_2.pdf?v=4',
+            pages: [1, 2, 3, 4, 5, 6].map(function (n) { return { img: 'assets/docs/script/ii5-page-' + n + '.webp' }; }) },
+          { title: '비하인드', portrait: true, pdf: 'assets/docs/script/명씨무가이야기_3.pdf?v=4',
+            pages: [1, 2, 3, 4, 5].map(function (n) { return { img: 'assets/docs/script/' + (n === 1 ? 'iii4' : 'iii3') + '-page-' + n + '.webp' }; }) }
         ]
       },
       {
         id: 'script-2', title: 'TRPG 장편 창작 시나리오1 - 콜\u00A0오브\u00A0크툴루',   /* \u00A0: '콜 오브 크툴루'가 줄바꿈으로 갈라지지 않게 */
         tagline: 'TRPG 콜 오브 크툴루 기반\n아컴 시를 떠도는 괴담, ‘식인병’의 진상을 쫓는\n어반 판타지 코즈믹호러 수사극', kind: 'script', thumb: 'assets/docs/coc/thumb.webp',
         taglineBreaks: true,   /* 상세 제목 밑 소제목도 줄바꿈 그대로 */
+        hoverNote: '[ 의뢰서 ]\n장소 : 아컴 시외, 핸즈 원장의 자택. PM 8:00\n※ 조건 : 의뢰인과 목표물에 대해 발설하지 말 것.\n또한, 이 소동을 외부인에게 들켜서는 안 된다.\n\n의뢰 내용 : 목표물 생포. (※ 주의: 식인병 감염)',
         tags: ['TRPG', '콜 오브 크툴루', '호러'],
         meta: [
           { label: '시나리오', value: '고깃덩이 왕' },
@@ -2679,7 +2680,9 @@ var CONTENT = {
       tip.classList.add('is-on');
       var r = el.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
       var x = Math.min(Math.max(8, r.left + r.width / 2 - tw / 2), window.innerWidth - tw - 8);
-      var above = r.top - th - 12 >= 66;   /* 상단 바(59px) 아래에 들어가면 위, 아니면 카드 아래 */
+      var tabs = document.querySelector('.route.is-active .ptabs');   /* 고정된 포트폴리오 탭도 피함 */
+      var limit = tabs ? tabs.getBoundingClientRect().bottom + 8 : 66;
+      var above = r.top - th - 12 >= limit;   /* 상단 바·고정 탭 아래 자리가 있으면 위, 아니면 카드 아래 */
       var y = above ? r.top - th - 12 : r.bottom + 12;
       tip.classList.toggle('is-below', !above);
       tip.style.left = x + window.pageXOffset + 'px'; tip.style.top = y + window.pageYOffset + 'px';
@@ -2799,7 +2802,7 @@ var CONTENT = {
     h.push('</div></div>');
 
     h.push('<div class="band" id="pf-scripts"><div class="wrap">');
-    h.push(sectionHead('resume', 'Scenario & Narrative', '시나리오 & 내러티브 작업', 'scripts'));
+    h.push(sectionHead('resume', 'Scenario & Narrative', '시나리오 & 내러티브 개인작', 'scripts'));
     h.push(postGrid(p.scripts, 4, '시나리오 · 내러티브 게시물', 'CONTENT.portfolio.scripts'));
     h.push('</div></div>');
 
