@@ -368,6 +368,9 @@ a.card:active{transform:scale(.995);}
 .ws__row--link{color:inherit;text-decoration:none;margin:-8px -10px;padding:8px 10px;border-radius:14px;transform-origin:left center;
   transition:transform .2s ease,background-color .2s ease;}
 .ws__row--link:hover,.ws__row--link:focus-visible{background:#fdebd7;transform:scale(1.03);outline:none;}   /* 게시글 링크 행: 살짝 커지며 연한 주황 바탕 */
+.ws__go{flex:0 0 auto;align-self:center;width:22px;height:22px;margin-left:var(--s20);fill:none;stroke:#f88e20;stroke-width:2.6;stroke-linejoin:round;transition:transform .2s ease;}   /* 게시글로 가는 주황 화살표 */
+.ws__row--link:hover .ws__go,.ws__row--link:focus-visible .ws__go{transform:translateX(3px);}
+@media (max-width:559px){.ws__go{width:18px;height:18px;margin-left:6px;}}
 .ws__role{color:#f31d5d;font-weight:700;}   /* 아트 기획 전담 = 빨강 */
 /* 설명이 있는 행: [게임 제목 | 설명 1] / [역할 | 설명 2] 2×2 */
 .ws__txt--grid{display:grid;grid-template-columns:minmax(140px,auto) minmax(0,1fr);column-gap:var(--s12);row-gap:2px;align-items:baseline;}
@@ -2210,7 +2213,7 @@ var CONTENT = {
             .replace(/\[\[([^\]]+)\]\]/g, '<span class="ws__k">$1</span>')
             .replace(/\*\*([^*]+)\*\*/g, '<span class="ws__n">$1</span>') : ph('한 줄')) + '</div>' +
           (hasList(w.desc) && w.desc.length > 1 ? '<div class="ws__desc">' + w.desc.slice(1).map(esc).join('<br>') + '</div>' : '') +
-          '</div>' + (link ? '</a>' : '</div>');
+          '</div>' + (link ? '<svg class="ws__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.8 19 12 7.5 19.2Z"/></svg></a>' : '</div>');
       };
       h.push('<div class="ws">' +
         '<div class="ws__col">' + a.workStyle.slice(0, half).map(wsRow).join('') + '</div>' +
