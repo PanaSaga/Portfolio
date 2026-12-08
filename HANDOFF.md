@@ -51,7 +51,7 @@
   - `portfolio.ai`: 아트 작업물
     - art-work(그래픽 포트폴리오 (회사 작업)), art-chara(캐릭터 원화), art-illust(일러스트)
     - 쓰는 필드: images, `{row:[...]}`(나란히 배치), sideThumbs, detailDesc
-  - `history.games`: 플레이한 게임. 한 줄에 JSON 하나이고, 현재 504개(★80)입니다.
+  - `history.games`: 플레이한 게임. 한 줄에 JSON 하나이고, 현재 505개(★80)입니다.
 - 라우팅은 해시 방식입니다: `#about` `#resume` `#resume/intro` `#portfolio` `#post/<id>` `#history`
 - **자산:**
   - `assets/images/`: about, career, activities, projects, games, art
