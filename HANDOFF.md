@@ -73,7 +73,7 @@
 - **강조색:** 주황 #f88e20, 빨강 #f31d5d
 - **프로필 대표 프로젝트(bento):**
   - 1번 More Must Mush: 썸네일 7초 → 플레이 영상 3편 슬라이드, 아래에 진행 게이지
-  - 현재 순서(`about.featured`): More Must Mush · 명조: 동료 퀘스트 기획서(sample-doc) · 명씨무가明氏巫家의 서자 이야기(script-1) · 그래픽 포트폴리오 (회사 작업)(art-work)
+  - 현재 순서(`about.featured`): More Must Mush · 연운: 야외 보스 궁기 기획서(boss-doc, assets/docs/boss) · 명조: 동료 퀘스트 기획서(sample-doc) · 그래픽 포트폴리오 (회사 작업)(art-work)
   - 2번 자리에 `brief` 가 있는 게시물(High Num)을 두면 플레이 영상 → 썸네일 7초 반복(`armLoop2`) + 왼쪽 흰 그라데이션 정보 카드로 바뀝니다. 지금 2번(sample-doc)은 일반 카드(원래 썸네일).
   - `featThumb` 는 작은 카드(3·4번)에서만 씁니다. 작은 카드 제목은 자리가 모자라면 종류 표시 아래 줄로 내려갑니다.
 - **이력서/자기소개 전환 버튼:** 어두운 알약 모양이고, 선택된 쪽 위에 주황 막대가 붙습니다.

@@ -1222,7 +1222,7 @@ var CONTENT = {
 
     /* 대표 프로젝트(벤토 4칸)에 띄울 게시물 id — 메인·기획서·아트 어디서든 고를 수 있음.
        비우면 메인 프로젝트 앞 4개를 그대로 사용 */
-    featured: [ 'moremustmush', 'sample-doc', 'script-1', 'art-work' ],
+    featured: [ 'moremustmush', 'boss-doc', 'sample-doc', 'art-work' ],
 
     /* I Walk & My Work style — 2열 × 3행. 앞 3개는 왼쪽, 뒤 3개는 오른쪽 열.
        thumb = 1:1 썸네일(비우면 자리표시) / title = 이름 / sub = 주황 굵은 한 줄
@@ -1411,6 +1411,22 @@ var CONTENT = {
 
     /* 기획서 — 4열 */
     docs: [
+      {
+        id: 'boss-doc', title: '연운: 야외 보스 궁기 기획서',
+        tagline: '오픈월드 무협 RPG 연운의\n신규 야외 보스 ‘궁기(窮奇)’를 기획하는 문서',
+        taglineBreaks: true,
+        kind: 'pdf', thumb: 'assets/docs/boss/slide-01.webp',
+        hoverNote: '이 문서는 오픈월드 RPG ‘연운’을 기반으로 작성된\n가상의 야외 필드 보스 기획서이며\n아래 사항을 검증하기 위한 목적으로 작성되었다.\n\n1. 퀘스트와 보스 처치까지의 흐름이 설명되는가\n2. 야외 보스와의 전투가 연운 기존 규칙 안에서 성립하는가\n3. 이 기획서를 토대로 실제로 구현하고 검증할 수 있는가',
+        tags: ['보스', '전투', '오픈월드'],
+        meta: [
+          { label: '게임',   value: '연운: Where Winds Meet' },
+          { label: '내용',   value: '조우 임무부터 교전 규칙·전투 흐름·패턴 데이터까지\n야외 보스 전투를 개발 파트 별로 설명합니다.' },
+          { label: '작성',   value: '2026.12.07 ~ 2026.12.11 · Ver.05' }
+        ],
+        plans: [
+          { title: '보스 기획서', pdf: 'assets/docs/boss/연운_궁기_야외보스기획서.pdf', pages: [{ img: 'assets/docs/boss/slide-01.webp' }, { img: 'assets/docs/boss/slide-02.webp' }, { img: 'assets/docs/boss/slide-03.webp' }, { img: 'assets/docs/boss/slide-04.webp' }, { img: 'assets/docs/boss/slide-05.webp' }, { img: 'assets/docs/boss/slide-06.webp' }, { img: 'assets/docs/boss/slide-07.webp' }, { img: 'assets/docs/boss/slide-08.webp' }, { img: 'assets/docs/boss/slide-09.webp' }, { img: 'assets/docs/boss/slide-10.webp' }, { img: 'assets/docs/boss/slide-11.webp' }, { img: 'assets/docs/boss/slide-12.webp' }, { img: 'assets/docs/boss/slide-13.webp' }, { img: 'assets/docs/boss/slide-14.webp' }, { img: 'assets/docs/boss/slide-15.webp' }, { img: 'assets/docs/boss/slide-16.webp' }, { img: 'assets/docs/boss/slide-17.webp' }, { img: 'assets/docs/boss/slide-18.webp' }, { img: 'assets/docs/boss/slide-19.webp' }, { img: 'assets/docs/boss/slide-20.webp' }, { img: 'assets/docs/boss/slide-21.webp' }, { img: 'assets/docs/boss/slide-22.webp' }, { img: 'assets/docs/boss/slide-23.webp' }, { img: 'assets/docs/boss/slide-24.webp' }, { img: 'assets/docs/boss/slide-25.webp' }, { img: 'assets/docs/boss/slide-26.webp' }, { img: 'assets/docs/boss/slide-27.webp' }, { img: 'assets/docs/boss/slide-28.webp' }, { img: 'assets/docs/boss/slide-29.webp' }, { img: 'assets/docs/boss/slide-30.webp' }, { img: 'assets/docs/boss/slide-31.webp' }, { img: 'assets/docs/boss/slide-32.webp' }] }
+        ]
+      },
       {
         id: 'sample-doc', title: '명조: 동료 퀘스트 기획서',
         tagline: '가상 신규 캐릭터의 동료 이야기 퀘스트를 기획하는 문서',
